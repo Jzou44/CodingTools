@@ -384,7 +384,10 @@
     if (tool === "sha256-generator") return digest("SHA-256", value);
     if (tool === "sha384-generator") return digest("SHA-384", value);
     if (tool === "sha512-generator") return digest("SHA-512", value);
-    if (tool === "json-formatter") return Promise.resolve(textTransforms().formatJson(value, 2, window.CodingToolsJsonMessages));
+    if (tool === "json-formatter") {
+      var indentSelect = document.getElementById("batch-json-indent");
+      return Promise.resolve(ToolCommon.formatJson(value, indentSelect ? indentSelect.value : "2", window.CodingToolsJsonMessages));
+    }
     if (tool === "json-minifier") return Promise.resolve(textTransforms().formatJson(value, 0));
     if (tool === "json-to-xml") return Promise.resolve(textTransforms().formatXml(textTransforms().jsonToXml(value)));
     if (tool === "xml-formatter") {
@@ -483,12 +486,10 @@
 
     if (mode === "files") {
       var fileCount = selectedFileCount();
-      setSummary(fileCount, fileCount ? tr("ready", "Ready") : tr("eachFileBatchHint", "Each selected file becomes one batch item."));
+      setSummary(fileCount, tr("ready", "Ready"));
       setFileStatus(fileCount);
-    } else if (structuredTextTools[tool]) {
-      setSummary(0, tr("pasteDocumentBatchHint", "This tool treats the text box as one complete document."));
     } else {
-      setSummary(0, tr("eachLineBatchHint", "Each non-empty line becomes one batch item."));
+      setSummary(0, tr("ready", "Ready"));
     }
     renderResults();
   }

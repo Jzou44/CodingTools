@@ -3,7 +3,7 @@
 {% import "macros/status-bar.njk" as status %}
 
 {% macro modeSelect(id, labels, encode, batch) %}
-  <label class="batch-field" for="{{ id }}">{{ labels.mode }}
+  <label class="batch-field" for="{{ id }}"><span>{{ labels.mode }}</span>
     <select id="{{ id }}">
       <option value="legacy"{% if not batch %} selected{% endif %}>{{ labels.characterCodes if encode else labels.byteView }}</option>
       <option value="utf8"{% if batch %} selected{% endif %}>UTF-8</option>
@@ -48,7 +48,7 @@
       <a href="{{ lang | pathFor(reverse) }}">{{ toolDataLookup[reverse].toolTitle }} →</a>
     </div>
     <div class="pane-card pane-card--input">
-      <label class="pane-label" for="code1">{{ sourceLabel }}</label>
+      <label class="pane-label" for="code1"><span><span class="pane-label-dot pane-label-dot--accent"></span>{{ sourceLabel }}</span></label>
       <div class="pane-editor-wrapper">
         <div class="pane-line-numbers" id="input-line-numbers" aria-hidden="true">1</div>
         <textarea class="pane-editor" id="code1" rows="8" spellcheck="false" placeholder="{{ toolData.inputPlaceholder }}"></textarea>
@@ -58,7 +58,7 @@
       <button id="btn-convert" class="btn btn-primary" type="button">{{ t.ui.convert }}</button>
     {% endcall %}
     <div class="pane-card pane-card--output">
-      <label class="pane-label" for="code2">{{ targetLabel }}</label>
+      <label class="pane-label" for="code2"><span><span class="pane-label-dot pane-label-dot--secondary"></span>{{ targetLabel }}</span></label>
       <div class="pane-editor-wrapper">
         <div class="pane-line-numbers readonly-bg" id="output-line-numbers" aria-hidden="true">1</div>
         <textarea class="pane-editor" id="code2" rows="8" readonly placeholder="{{ toolData.outputPlaceholder }}"></textarea>

@@ -15,8 +15,15 @@
   var statusText = document.getElementById("status-text");
   var characterCount = document.getElementById("char-count");
   var lineCount = document.getElementById("line-count");
+  var indentSelect = document.getElementById("json-indent");
   var demoInput = null;
   statusMessage.setAttribute("role", "status");
+
+  function getIndent() {
+    var value = indentSelect ? indentSelect.value : "2";
+    if (value === "tab") return "\t";
+    return Number(value) === 4 ? 4 : 2;
+  }
 
   // The textarea stays selectable and provides the accessible text, clipboard and download.
   var colors = document.createElement("pre");
@@ -40,15 +47,28 @@
     if (colors.hidden) return;
     var fragment = document.createDocumentFragment();
     var end = 0;
-    for (var match of value.matchAll(/"(?:[^"\\]|\\.)*"/g)) {
-      fragment.append(value.slice(end, match.index));
-      var string = document.createElement("span");
+    var pattern = /("(?:[^"\\]|\\.)*")|\b(true|false)\b|\b(null)\b|(-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/g;
+    for (var match of value.matchAll(pattern)) {
+      if (match.index > end) {
+        fragment.append(document.createTextNode(value.slice(end, match.index)));
+      }
+      var span = document.createElement("span");
       end = match.index + match[0].length;
-      string.className = value[end] === ":" ? "json-key" : "json-string";
-      string.textContent = match[0];
-      fragment.append(string);
+      if (match[1] !== undefined) {
+        span.className = value[end] === ":" ? "json-key" : "json-string";
+      } else if (match[2] !== undefined) {
+        span.className = "json-boolean";
+      } else if (match[3] !== undefined) {
+        span.className = "json-null";
+      } else {
+        span.className = "json-number";
+      }
+      span.textContent = match[0];
+      fragment.append(span);
     }
-    fragment.append(value.slice(end));
+    if (end < value.length) {
+      fragment.append(document.createTextNode(value.slice(end)));
+    }
     tokens.append(fragment);
     syncColors();
   }
@@ -64,7 +84,7 @@
 
   function run() {
     try {
-      setOutput(CodingToolsTextTransforms.formatJson(input.value, 2, messages));
+      setOutput(ToolCommon.formatJson(input.value, getIndent(), messages));
     } catch (error) {
       setOutput("");
       input.setAttribute("aria-invalid", "true");
@@ -83,6 +103,11 @@
   }
 
   generate.addEventListener("click", run);
+  if (indentSelect) {
+    indentSelect.addEventListener("change", function () {
+      if (input.value.trim()) run();
+    });
+  }
   input.addEventListener("input", function () {
     demoInput = null;
     clearResult();

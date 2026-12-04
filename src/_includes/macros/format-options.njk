@@ -1,15 +1,29 @@
-{% macro controls(tool, data, prefix) %}
-  {% if tool == "sql-formatter" or tool == "sql-minifier" %}
-    <label class="batch-field">{{ data.dialectLabel }}
-      <select id="{{ prefix }}sql-dialect">
-        {% set dialects = ["SQL", "SQLite", "MySQL"] %}
-        {% if tool == "sql-formatter" %}
-          {% set dialects = ["SQL", "SQLite", "MySQL", "PostgreSQL", "MariaDB", "BigQuery", "ClickHouse", "DB2", "DB2i", "DuckDB", "Hive", "N1QL", "PLSQL", "Redshift", "Spark", "TiDB", "Trino", "TransactSQL", "SingleStoreDB", "Snowflake"] %}
-        {% endif %}
-        {% for dialect in dialects %}<option value="{{ dialect | lower }}">{{ dialect }}</option>{% endfor %}
-      </select>
-    </label>
-  {% elif tool == "xml-minifier" %}
-    <label class="batch-check"><input type="checkbox" id="{{ prefix }}remove-xml-indent" checked> {{ data.indentationLabel }}</label>
+{% macro controls(tool, data, prefix, t) %}
+  {% if tool == "sql-formatter" or tool == "sql-minifier" or tool == "xml-minifier" or tool == "json-formatter" %}
+  <div class="format-options-bar">
+    {% if tool == "json-formatter" %}
+      <label class="batch-field" for="{{ prefix }}json-indent">
+        <span>{{ t.ui.indentation if t and t.ui else "Indentation" }}</span>
+        <select id="{{ prefix }}json-indent">
+          <option value="2" selected>{{ t.ui.spaces2 if t and t.ui else "2 spaces" }}</option>
+          <option value="4">{{ t.ui.spaces4 if t and t.ui else "4 spaces" }}</option>
+          <option value="tab">{{ t.ui.tabIndent if t and t.ui else "Tab" }}</option>
+        </select>
+      </label>
+    {% elif tool == "sql-formatter" or tool == "sql-minifier" %}
+      <label class="batch-field" for="{{ prefix }}sql-dialect">
+        <span>{{ data.dialectLabel }}</span>
+        <select id="{{ prefix }}sql-dialect">
+          {% set dialects = ["SQL", "SQLite", "MySQL"] %}
+          {% if tool == "sql-formatter" %}
+            {% set dialects = ["SQL", "SQLite", "MySQL", "PostgreSQL", "MariaDB", "BigQuery", "ClickHouse", "DB2", "DB2i", "DuckDB", "Hive", "N1QL", "PLSQL", "Redshift", "Spark", "TiDB", "Trino", "TransactSQL", "SingleStoreDB", "Snowflake"] %}
+          {% endif %}
+          {% for dialect in dialects %}<option value="{{ dialect | lower }}">{{ dialect }}</option>{% endfor %}
+        </select>
+      </label>
+    {% elif tool == "xml-minifier" %}
+      <label class="batch-check"><input type="checkbox" id="{{ prefix }}remove-xml-indent" checked> {{ data.indentationLabel }}</label>
+    {% endif %}
+  </div>
   {% endif %}
 {% endmacro %}

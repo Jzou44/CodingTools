@@ -73,28 +73,7 @@ permalink: "/cn/number-to-words.html"
 {% endblock %}
 
 {% block description %}
-  <h2>{{ toolData.descTitle }}</h2>
-  {% for para in toolData.descParas %}
-  <p>{{ para | safe }}</p>
-  {% endfor %}
-  <h3>{{ toolData.howToUse }}</h3>
-  <ol class="steps-list">
-    {% for step in toolData.steps %}
-    <li>{{ step | safe }}</li>
-    {% endfor %}
-  </ol>
-  <h3>{{ toolData.whatIs }}</h3>
-  {% for para in toolData.whatIsParas %}
-  <p>{{ para | safe }}</p>
-  {% endfor %}
-  <h3>{{ toolData.inputNotes }}</h3>
-  <p>{{ toolData.inputNotesPara | safe }}</p>
-  <h3>{{ toolData.example }}</h3>
-  <p>{{ toolData.examplePara | safe }}</p>
-  <div class="code-block-wrapper">
-    <button class="code-block-copy" id="example-copy" type="button">{{ t.ui.copyExample }}</button>
-    <pre class="code-block" id="example-code">{{ toolData.exampleCode | safe }}</pre>
-  </div>
+  {% include "tool-description.njk" %}
 {% endblock %}
 
 {% block tool_script %}
@@ -115,6 +94,12 @@ permalink: "/cn/number-to-words.html"
       var statusMessage     = document.getElementById('status-message');
       var statusDot         = document.getElementById('status-dot');
       var statusText        = document.getElementById('status-text');
+      var defaultCopyHtml   = btnCopy.innerHTML;
+      var resultPlaceholder = {{ toolData.resultPlaceholder | json | safe }};
+      var invalidInputMsg   = {{ toolData.invalidInput | json | safe }};
+      var convertedMsg      = {{ toolData.convertedSuccess | json | safe }};
+      var failedPrefix      = {{ toolData.conversionFailed | json | safe }};
+      var copiedLabel       = {{ t.ui.copied | json | safe }};
 
       function showPrimary(text, type) {
         resultWord.textContent = text;
@@ -136,7 +121,7 @@ permalink: "/cn/number-to-words.html"
       function convert() {
         var raw = inputNumber.value.trim();
         if (!raw) {
-          showPrimary('{{ toolData.resultPlaceholder }}', 'empty');
+          showPrimary(resultPlaceholder, 'empty');
           showSecondary(resultOrdinalWord, ordinalWordCard, '—', 'empty');
           showSecondary(resultOrdinalNum, ordinalNumCard, '—', 'empty');
           ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'idle', '');
@@ -145,10 +130,10 @@ permalink: "/cn/number-to-words.html"
 
         var num = Number(raw);
         if (!/^[+-]?\d+$/.test(raw) || !Number.isSafeInteger(num)) {
-          showPrimary('{{ toolData.invalidInput }}', 'error');
+          showPrimary(invalidInputMsg, 'error');
           showSecondary(resultOrdinalWord, ordinalWordCard, '—', 'empty');
           showSecondary(resultOrdinalNum, ordinalNumCard, '—', 'empty');
-          ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'invalid', '{{ toolData.invalidInput }}');
+          ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'invalid', invalidInputMsg);
           return;
         }
 
@@ -161,22 +146,27 @@ permalink: "/cn/number-to-words.html"
           showSecondary(resultOrdinalWord, ordinalWordCard, ordinalWord, 'valid');
           showSecondary(resultOrdinalNum, ordinalNumCard, ordinalNum, 'valid');
 
-          ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'valid', '{{ toolData.convertedSuccess }}');
+          ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'valid', convertedMsg);
         } catch (e) {
-          showPrimary('{{ toolData.conversionFailed }}' + e.message, 'error');
+          showPrimary(failedPrefix + e.message, 'error');
           showSecondary(resultOrdinalWord, ordinalWordCard, '—', 'empty');
           showSecondary(resultOrdinalNum, ordinalNumCard, '—', 'empty');
-          ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'invalid', '{{ toolData.conversionFailed }}' + e.message);
+          ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'invalid', failedPrefix + e.message);
         }
       }
 
       btnConvert.onclick = convert;
 
+      inputNumber.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') btnConvert.click();
+      });
+
+      // Live conversion on input
       inputNumber.addEventListener('input', convert);
 
       btnClear.addEventListener('click', function () {
         inputNumber.value = '';
-        showPrimary('{{ toolData.resultPlaceholder }}', 'empty');
+        showPrimary(resultPlaceholder, 'empty');
         showSecondary(resultOrdinalWord, ordinalWordCard, '—', 'empty');
         showSecondary(resultOrdinalNum, ordinalNumCard, '—', 'empty');
         ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'idle', '');
@@ -185,11 +175,11 @@ permalink: "/cn/number-to-words.html"
       btnCopy.addEventListener('click', function () {
         var text = resultWord.textContent;
         if (text && !resultWord.classList.contains('empty') && !resultWord.classList.contains('error')) {
-          navigator.clipboard.writeText(text).then(function () {
-            var orig = btnCopy.innerHTML;
-            btnCopy.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> {{ t.ui.copied }}';
+          ToolCommon.copyText(text).then(function (copied) {
+            if (!copied) return;
+            btnCopy.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> ' + copiedLabel;
             btnCopy.classList.add('copied');
-            setTimeout(function () { btnCopy.innerHTML = orig; btnCopy.classList.remove('copied'); }, 1500);
+            setTimeout(function () { btnCopy.innerHTML = defaultCopyHtml; btnCopy.classList.remove('copied'); }, 1500);
           });
         }
       });

@@ -15,15 +15,12 @@
       min-width: 0;
     }
 
-    .advanced-tool-grid .pane-editor {
-      min-height: 480px;
-    }
-
     .tool-options {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 10px 18px;
-      padding: 14px 16px;
+      padding: 12px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -43,8 +40,9 @@
     }
 
     .tool-options select {
-      width: 100%;
-      min-width: 0;
+      width: auto;
+      min-width: 150px;
+      max-width: 240px;
       border: 1px solid var(--border);
       border-radius: 6px;
       background: #fff;
@@ -293,10 +291,6 @@
         grid-template-columns: 1fr;
       }
 
-      .advanced-tool-grid .pane-editor {
-        min-height: 380px;
-      }
-
       .diff-row {
         grid-template-columns: 1fr;
         gap: 4px;
@@ -373,9 +367,9 @@
   {% call toolbar.toolbar(t.ui.clear, t.ui.copy, t.ui.download) %}
     <button class="btn btn-primary" id="btn-generate" type="button">
       {% if mode == "encode" %}
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+      {{ icons.iconEncode() }}
       {% else %}
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+      {{ icons.iconConvert() }}
       {% endif %}
       {{ toolData.buttonLabel }}
     </button>

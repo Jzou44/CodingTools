@@ -6,12 +6,19 @@ permalink: "/character-count.html"
 
 {% extends "tool-layout.njk" %}
 
-{% import "macros/editor.njk" as editor %}
 {% import "macros/toolbar.njk" as toolbar %}
 {% import "macros/status-bar.njk" as status %}
 
 {% block tool_content %}
-  {{ editor.inputEditor("Paste or type your text here to count characters, words, lines, and bytes...") }}
+  <div class="pane-card pane-card--input tool-editor-input editor-no-gutter">
+    <div class="pane-label">
+      <span><span class="pane-label-dot pane-label-dot--accent"></span>Input</span>
+    </div>
+    <div class="pane-editor-wrapper">
+      <div class="pane-line-numbers" id="input-line-numbers" aria-hidden="true">1</div>
+      <textarea class="pane-editor" id="input-editor" spellcheck="false" rows="12" placeholder="Paste or type your text here to count characters, words, lines, and bytes..." aria-label="Input"></textarea>
+    </div>
+  </div>
 
   {% call toolbar.toolbar("Clear", "Copy", "Download") %}
   {% endcall %}

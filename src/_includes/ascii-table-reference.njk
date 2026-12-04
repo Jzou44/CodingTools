@@ -1,58 +1,102 @@
 {% set ascii = asciiTable[lang] or asciiTable.en %}
 {% set labels = ascii.labels %}
 
-<h3>{{ labels.printableTitle }}</h3>
-<div class="table-responsive">
-  <table class="ascii-table">
-    <thead>
-      <tr>
-        <th>{{ labels.dec }}</th>
-        <th>{{ labels.hex }}</th>
-        <th>{{ labels.oct }}</th>
-        <th>{{ labels.bin }}</th>
-        <th>{{ labels.char }}</th>
-        <th>{{ labels.description }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for row in ascii.printableRows %}
-      <tr>
-        <td>{{ row.dec }}</td>
-        <td>{{ row.hex }}</td>
-        <td>{{ row.oct }}</td>
-        <td>{{ row.bin }}</td>
-        <td><code{% if row.isSpace %} class="space-char"{% endif %}>{{ row.display }}</code></td>
-        <td>{{ row.description }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
+<div data-ref-search>
+  <div class="ref-search-bar">
+    <input type="search" class="ref-search-input" placeholder="{{ t.ui.filterTable }}" aria-label="{{ t.ui.filterTable }}">
+    <span class="ref-search-count" aria-live="polite"></span>
+  </div>
 
-<h3>{{ labels.controlTitle }}</h3>
-<div class="table-responsive">
-  <table class="ascii-table">
-    <thead>
-      <tr>
-        <th>{{ labels.dec }}</th>
-        <th>{{ labels.hex }}</th>
-        <th>{{ labels.oct }}</th>
-        <th>{{ labels.bin }}</th>
-        <th>{{ labels.abbr }}</th>
-        <th>{{ labels.description }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for row in ascii.controlRows %}
-      <tr>
-        <td>{{ row.dec }}</td>
-        <td>{{ row.hex }}</td>
-        <td>{{ row.oct }}</td>
-        <td>{{ row.bin }}</td>
-        <td><abbr>{{ row.abbr }}</abbr></td>
-        <td>{{ row.description }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <h3>{{ labels.printableTitle }}</h3>
+  <div class="table-responsive">
+    <table class="ascii-table">
+      <thead>
+        <tr>
+          <th>{{ labels.dec }}</th>
+          <th>{{ labels.hex }}</th>
+          <th>{{ labels.oct }}</th>
+          <th>{{ labels.bin }}</th>
+          <th>{{ labels.char }}</th>
+          <th>{{ labels.description }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in ascii.printableRows %}
+        <tr>
+          <td>{{ row.dec }}</td>
+          <td>{{ row.hex }}</td>
+          <td>{{ row.oct }}</td>
+          <td>{{ row.bin }}</td>
+          <td><code{% if row.isSpace %} class="space-char"{% endif %}>{{ row.display }}</code></td>
+          <td>{{ row.description }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h3>{{ labels.controlTitle }}</h3>
+  <div class="table-responsive">
+    <table class="ascii-table">
+      <thead>
+        <tr>
+          <th>{{ labels.dec }}</th>
+          <th>{{ labels.hex }}</th>
+          <th>{{ labels.oct }}</th>
+          <th>{{ labels.bin }}</th>
+          <th>{{ labels.abbr }}</th>
+          <th>{{ labels.description }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in ascii.controlRows %}
+        <tr>
+          <td>{{ row.dec }}</td>
+          <td>{{ row.hex }}</td>
+          <td>{{ row.oct }}</td>
+          <td>{{ row.bin }}</td>
+          <td><abbr>{{ row.abbr }}</abbr></td>
+          <td>{{ row.description }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </div>
+<script>
+  (function () {
+    var root = document.querySelector('[data-ref-search]');
+    if (!root) return;
+    var input = root.querySelector('.ref-search-input');
+    var countEl = root.querySelector('.ref-search-count');
+    var sections = Array.from(root.querySelectorAll('.table-responsive')).map(function (wrap) {
+      var heading = wrap.previousElementSibling && wrap.previousElementSibling.tagName === 'H3' ? wrap.previousElementSibling : null;
+      var rows = Array.from(wrap.querySelectorAll('tbody tr')).map(function (tr) {
+        return {
+          el: tr,
+          text: Array.from(tr.cells, function (cell) { return cell.textContent; }).join(' ').toLowerCase()
+        };
+      });
+      return { wrap: wrap, heading: heading, rows: rows };
+    });
+    var total = sections.reduce(function (sum, s) { return sum + s.rows.length; }, 0);
+    function filter() {
+      var q = input.value.trim().toLowerCase();
+      var visible = 0;
+      sections.forEach(function (section) {
+        var sectionVisible = 0;
+        section.rows.forEach(function (row) {
+          var match = !q || row.text.indexOf(q) !== -1;
+          row.el.hidden = !match;
+          if (match) sectionVisible += 1;
+        });
+        section.wrap.hidden = sectionVisible === 0;
+        if (section.heading) section.heading.hidden = sectionVisible === 0;
+        visible += sectionVisible;
+      });
+      if (countEl) countEl.textContent = visible + ' / ' + total;
+    }
+    input.addEventListener('input', filter);
+    filter();
+  })();
+</script>

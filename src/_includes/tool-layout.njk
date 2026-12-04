@@ -253,7 +253,7 @@
       <div class="batch-panel is-active" id="batch-panel-single" data-batch-panel="single" role="tabpanel" aria-labelledby="batch-tab-single">
       {% endif %}
       {% import "macros/format-options.njk" as formatOptions %}
-      {{ formatOptions.controls(currentTool, toolData, '') }}
+      {{ formatOptions.controls(currentTool, toolData, '', t) }}
       {% block tool_content %}{% endblock %}
       {% if currentTool in batchEnabledTools %}
       </div>
@@ -287,7 +287,7 @@
           </div>
           {% endif %}
           {% else %}
-          {{ formatOptions.controls(currentTool, toolData, 'batch-') }}
+          {{ formatOptions.controls(currentTool, toolData, 'batch-', t) }}
           {% block batch_tool_options %}{% endblock %}
           {% if currentTool in batchUrlTools or currentTool == "case-converter" or currentTool == "regex-replace" or currentTool in batchDelimiterTools %}
           <div class="batch-card">
@@ -329,7 +329,7 @@
           <div class="batch-card">
             <div class="batch-card-title">{{ t.ui.batchInput }}</div>
             <div class="batch-mode-row">
-              <label class="batch-radio"><input type="radio" name="batch-input-mode" value="lines" checked> {{ t.ui.lines }}</label>
+              <label class="batch-radio"><input type="radio" name="batch-input-mode" value="lines" checked> {{ t.ui.linesLabel }}</label>
               <label class="batch-radio"><input type="radio" name="batch-input-mode" value="files"> {{ t.ui.filesLabel }}</label>
             </div>
             <div class="batch-input-panel is-active" data-batch-mode-panel="lines">
@@ -348,8 +348,8 @@
           {% endif %}
 
           <div class="batch-actions">
-            <button class="btn btn-ghost" id="batch-clear" type="button">{{ t.ui.clear }}</button>
             <button class="btn btn-primary" id="batch-run" type="button"{% if currentTool == "sql-formatter" %} disabled{% endif %}>{{ t.ui.runBatch }}</button>
+            <button class="btn btn-ghost" id="batch-clear" type="button">{{ t.ui.clear }}</button>
             <button class="btn btn-ghost" id="batch-copy" type="button" disabled>{{ t.ui.copyResults }}</button>
             <button class="btn btn-ghost" id="batch-download" type="button" disabled>{{ t.ui.downloadResults }}</button>
           </div>
@@ -381,6 +381,15 @@
       <!-- Description Section -->
       </div>
       <section class="description-section">
+        {% if (currentTool == "ascii-table" and (not lang or lang == 'en')) or currentTool == "roman-numerals-chart" %}
+        <div class="tool-reference-section">
+          {% if currentTool == "ascii-table" %}
+            {% include "ascii-table-reference.njk" %}
+          {% else %}
+            {% include "roman-numerals-chart-table.njk" %}
+          {% endif %}
+        </div>
+        {% endif %}
         {% if not lang or lang == 'en' %}
         {% include "tool-geo-intro.njk" %}
         {% endif %}

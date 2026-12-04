@@ -4,7 +4,7 @@
   {% set imageMime = "image/png" %}
   {% if activeTool == "compress-jpeg" %}
     {% set imageMime = "image/jpeg" %}
-    <div class="toolbar" id="jpeg-options" data-unmet="{{ toolData.unmet }}">
+    <div class="image-panel format-options-bar" id="jpeg-options" data-unmet="{{ toolData.unmet }}">
       <label>{{ toolData.mode }}
         <select id="compression-mode">
           <option value="quality">{{ t.ui.quality }}</option>

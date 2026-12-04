@@ -15,7 +15,7 @@ permalink: "/cn/binary-to-hex.html"
     <div class="tool-input-card" style="--tool-accent: var(--secondary)">
       <div class="tool-label">{{ t.ui.binaryNumber }}</div>
       <input type="text" class="tool-input-field" id="binary-input" placeholder="{{ toolData.inputPlaceholder }}" spellcheck="false" autocomplete="off">
-      <div class="tool-hint">Valid: <code>0-1</code></div>
+      <div class="tool-hint">{{ t.ui.validDecimalDigits }} <code>0-1</code></div>
     </div>
 
     <!-- Arrow -->
@@ -87,32 +87,7 @@ permalink: "/cn/binary-to-hex.html"
 {% endblock %}
 
 {% block description %}
-  <h2>{{ toolData.descTitle }}</h2>
-  {% for para in toolData.descParas %}
-  <p>{{ para | safe }}</p>
-  {% endfor %}
-
-  <h3>{{ toolData.howToUse }}</h3>
-  <ol class="steps-list">
-    {% for step in toolData.steps %}
-    <li>{{ step | safe }}</li>
-    {% endfor %}
-  </ol>
-
-  <h3>{{ toolData.whatIs }}</h3>
-  {% for para in toolData.whatIsParas %}
-  <p>{{ para | safe }}</p>
-  {% endfor %}
-
-  <h3>{{ toolData.inputNotes }}</h3>
-  <p>{{ toolData.inputNotesPara | safe }}</p>
-
-  <h3>{{ toolData.example }}</h3>
-  <p>{{ toolData.examplePara | safe }}</p>
-  <div class="code-block-wrapper">
-    <button class="code-block-copy" id="example-copy" type="button">{{ t.ui.copyExample }}</button>
-    <pre class="code-block" id="example-code">{{ toolData.exampleCode | safe }}</pre>
-  </div>
+  {% include "tool-description.njk" %}
 {% endblock %}
 
 {% block tool_script %}
@@ -120,20 +95,26 @@ permalink: "/cn/binary-to-hex.html"
     (function () {
       'use strict';
 
-      var binaryInput  = document.getElementById('binary-input');
-      var hexOutput    = document.getElementById('hex-output');
+      var binaryInput   = document.getElementById('binary-input');
+      var hexOutput     = document.getElementById('hex-output');
       var decimalOutput = document.getElementById('decimal-output');
-      var octalOutput  = document.getElementById('octal-output');
-      var outputCard   = document.getElementById('output-card');
-      var decimalCard  = document.getElementById('decimal-card');
-      var octalCard    = document.getElementById('octal-card');
-      var btnConvert   = document.getElementById('btn-convert');
-      var btnClear     = document.getElementById('btn-clear');
-      var btnSwap      = document.getElementById('btn-swap');
-      var btnCopy      = document.getElementById('btn-copy');
+      var octalOutput   = document.getElementById('octal-output');
+      var outputCard    = document.getElementById('output-card');
+      var decimalCard   = document.getElementById('decimal-card');
+      var octalCard     = document.getElementById('octal-card');
+      var btnConvert    = document.getElementById('btn-convert');
+      var btnClear      = document.getElementById('btn-clear');
+      var btnSwap       = document.getElementById('btn-swap');
+      var btnCopy       = document.getElementById('btn-copy');
       var statusMessage = document.getElementById('status-message');
       var statusDot     = document.getElementById('status-dot');
       var statusText    = document.getElementById('status-text');
+      var defaultCopyHtml = btnCopy.innerHTML;
+      var outputPlaceholder = {{ toolData.outputPlaceholder | json | safe }};
+      var invalidMsg = {{ t.ui.invalidBinaryInput | json | safe }};
+      var convertedMsg = {{ t.ui.converted | json | safe }};
+      var copiedLabel = {{ t.ui.copied | json | safe }};
+      var swapUrl = {{ ((lang or 'en') | pathFor('hex-to-binary')) | json | safe }};
 
       function showPrimary(text, type) {
         hexOutput.textContent = text;
@@ -155,9 +136,9 @@ permalink: "/cn/binary-to-hex.html"
       function convert() {
         var input = binaryInput.value.replace(/\s/g, '');
         if (!input) {
-          showPrimary('{{ toolData.outputPlaceholder }}', 'empty');
-          showSecondary(decimalOutput, decimalCard, '&mdash;', 'empty');
-          showSecondary(octalOutput, octalCard, '&mdash;', 'empty');
+          showPrimary(outputPlaceholder, 'empty');
+          showSecondary(decimalOutput, decimalCard, '—', 'empty');
+          showSecondary(octalOutput, octalCard, '—', 'empty');
           ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'idle', '');
           return;
         }
@@ -165,38 +146,38 @@ permalink: "/cn/binary-to-hex.html"
         try {
           result = new BigNumber(input, 2);
         } catch (error) {
-          showPrimary('{{ t.ui.invalidBinaryInput }}', 'error');
-          showSecondary(decimalOutput, decimalCard, '&mdash;', 'empty');
-          showSecondary(octalOutput, octalCard, '&mdash;', 'empty');
-          ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'invalid', '{{ t.ui.invalidBinaryInput }}');
+          showPrimary(invalidMsg, 'error');
+          showSecondary(decimalOutput, decimalCard, '—', 'empty');
+          showSecondary(octalOutput, octalCard, '—', 'empty');
+          ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'invalid', invalidMsg);
           return;
         }
         showPrimary(result.toString(16).toUpperCase(), 'valid');
         showSecondary(decimalOutput, decimalCard, result.toString(10), 'valid');
         showSecondary(octalOutput, octalCard, result.toString(8), 'valid');
-        ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'valid', '{{ t.ui.converted }}');
+        ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'valid', convertedMsg);
       }
 
       btnConvert.onclick = convert;
 
       btnClear.addEventListener('click', function () {
         binaryInput.value = '';
-        showPrimary('{{ toolData.outputPlaceholder }}', 'empty');
-        showSecondary(decimalOutput, decimalCard, '&mdash;', 'empty');
-        showSecondary(octalOutput, octalCard, '&mdash;', 'empty');
+        showPrimary(outputPlaceholder, 'empty');
+        showSecondary(decimalOutput, decimalCard, '—', 'empty');
+        showSecondary(octalOutput, octalCard, '—', 'empty');
         ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'idle', '');
       });
 
-      btnSwap.onclick = function () { window.location.href = '/cn/hex-to-binary'; };
+      btnSwap.onclick = function () { window.location.href = swapUrl; };
 
       btnCopy.addEventListener('click', function () {
         var text = hexOutput.textContent;
         if (text && !hexOutput.classList.contains('empty') && !hexOutput.classList.contains('error')) {
-          navigator.clipboard.writeText(text).then(function () {
-            var orig = btnCopy.innerHTML;
-            btnCopy.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> {{ t.ui.copied }}';
+          ToolCommon.copyText(text).then(function (copied) {
+            if (!copied) return;
+            btnCopy.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> ' + copiedLabel;
             btnCopy.classList.add('copied');
-            setTimeout(function () { btnCopy.innerHTML = orig; btnCopy.classList.remove('copied'); }, 1500);
+            setTimeout(function () { btnCopy.innerHTML = defaultCopyHtml; btnCopy.classList.remove('copied'); }, 1500);
           });
         }
       });

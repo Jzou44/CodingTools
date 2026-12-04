@@ -415,7 +415,21 @@ var ToolCommon = (function () {
     initInteractiveControls(document);
   }
 
+  function formatJson(source, indentSetting, messages) {
+    var transforms = window.CodingToolsTextTransforms;
+    if (!transforms) throw new Error(window.CodingToolsRuntimeI18n ? window.CodingToolsRuntimeI18n.invalidInput : 'Invalid input');
+    if (indentSetting === 'tab' || indentSetting === '\t') {
+      return transforms.formatJson(source, 1, messages).replace(/\n( +)/g, function (_, spaces) {
+        return '\n' + '\t'.repeat(spaces.length);
+      });
+    }
+    var spaces = indentSetting === undefined || indentSetting === null || indentSetting === '' ? 2 : Number(indentSetting);
+    if (!Number.isFinite(spaces) || spaces < 0) spaces = 2;
+    return transforms.formatJson(source, spaces, messages);
+  }
+
   return {
+    formatJson: formatJson,
     trackToolSuccess: trackToolSuccess,
     offerMapPreview: offerMapPreview,
     addFileToZip: addFileToZip,

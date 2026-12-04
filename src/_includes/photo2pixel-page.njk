@@ -16,8 +16,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      box-shadow: none;
       min-width: 0;
     }
     .p2p-preview-title {
@@ -25,20 +25,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      color: var(--text-secondary);
     }
     .p2p-preview-frame {
       position: relative;
       height: clamp(300px, 48vw, 560px);
       min-height: 300px;
-      background: var(--code-bg);
+      background: #f8f9f5;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
       perspective: 1200px;
     }
@@ -80,10 +79,10 @@
       font-size: 14px;
     }
     .p2p-options {
-      background: var(--code-bg);
+      background: #f8f5ee;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 18px;
     }
     .p2p-option-group + .p2p-option-group { margin-top: 14px; }
     .p2p-option-heading {
@@ -115,12 +114,19 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .p2p-segmented label:hover {
+      background: #edf0e9;
+    }
+    .p2p-segmented input:focus-visible + label {
+      outline: 2px solid var(--forest);
+      outline-offset: 2px;
     }
     .p2p-segmented input:checked + label {
-      border-color: var(--accent);
-      background: var(--accent-light);
-      color: var(--accent);
+      border-color: var(--forest);
+      background: #e4ece3;
+      color: var(--forest);
     }
     .p2p-toolbar {
       display: flex;
@@ -149,8 +155,8 @@
       width: 100%;
       max-width: 720px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--code-bg);
+      border-radius: 8px;
+      background: #f8f9f5;
       image-rendering: pixelated;
     }
     .p2p-reference-link {
@@ -168,13 +174,14 @@
       display: grid;
       align-content: start;
       gap: 8px;
-      padding: 12px;
+      padding: 14px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
     }
-    .p2p-example-images { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .p2p-example-images { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .p2p-example figure { margin: 0; }
-    .p2p-example img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .p2p-example img { display: block; width: 100%; height: auto; border-radius: 8px; }
     .p2p-example figcaption, .p2p-example-credits { font-size: .8rem; color: var(--text-secondary); }
     .p2p-example p { margin: 0; font-size: .9rem; }
     .p2p-example .btn { justify-self: start; }

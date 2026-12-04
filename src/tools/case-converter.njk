@@ -14,21 +14,23 @@ permalink: "/case-converter.html"
   {{ editor.inputEditor("Enter or paste text to convert...") }}
 
   {% call toolbar.toolbar("Clear", "Copy", "Download") %}
-    <button class="btn btn-primary" id="btn-upper" type="button">
-      UPPER CASE
-    </button>
-    <button class="btn btn-primary" id="btn-lower" type="button">
-      lower case
-    </button>
-    <button class="btn btn-primary" id="btn-sentence" type="button">
-      Sentence case
-    </button>
-    <button class="btn btn-primary" id="btn-title" type="button">
-      Title Case
-    </button>
-    <button class="btn btn-primary" id="btn-invert" type="button">
-      Invert Case
-    </button>
+    <div class="case-action-group">
+      <button class="btn btn-secondary" id="btn-upper" type="button">
+        UPPER CASE
+      </button>
+      <button class="btn btn-secondary" id="btn-lower" type="button">
+        lower case
+      </button>
+      <button class="btn btn-secondary" id="btn-sentence" type="button">
+        Sentence case
+      </button>
+      <button class="btn btn-secondary" id="btn-title" type="button">
+        Title Case
+      </button>
+      <button class="btn btn-secondary" id="btn-invert" type="button">
+        Invert Case
+      </button>
+    </div>
   {% endcall %}
 
   {{ status.statusBar("characters", "lines") }}

@@ -1,46 +1,90 @@
 {% set numberLabel = t.ui.number %}
 {% set romanLabel = t.ui.romanNumeral %}
 
-<h3>{{ romanLabel }}</h3>
-<div class="table-responsive">
-  <table class="ascii-table">
-    <thead>
-      <tr>
-        <th>{{ romanLabel }}</th>
-        <th>{{ numberLabel }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>I</strong></td><td>1</td></tr>
-      <tr><td><strong>V</strong></td><td>5</td></tr>
-      <tr><td><strong>X</strong></td><td>10</td></tr>
-      <tr><td><strong>L</strong></td><td>50</td></tr>
-      <tr><td><strong>C</strong></td><td>100</td></tr>
-      <tr><td><strong>D</strong></td><td>500</td></tr>
-      <tr><td><strong>M</strong></td><td>1000</td></tr>
-    </tbody>
-  </table>
-</div>
+<div data-ref-search>
+  <div class="ref-search-bar">
+    <input type="search" class="ref-search-input" placeholder="{{ t.ui.filterTable }}" aria-label="{{ t.ui.filterTable }}">
+    <span class="ref-search-count" aria-live="polite"></span>
+  </div>
 
-{% for start in range(1, 1001, 100) %}
-<h3>{{ numberLabel }} {{ start }}–{{ start + 99 }}</h3>
-<div class="table-responsive">
-  <table class="ascii-table roman-chart">
-    <thead>
-      <tr>
-        {% for column in range(4) %}<th>{{ numberLabel }}</th><th>{{ romanLabel }}</th>{% endfor %}
-      </tr>
-    </thead>
-    <tbody>
-      {% for offset in range(25) %}
-      <tr>
-        {% for column in range(4) %}
-          {% set number = start + offset + 25 * column %}
-          <td>{{ number }}</td><td>{{ number | romanNumeral }}</td>
+  <h3>{{ romanLabel }}</h3>
+  <div class="table-responsive">
+    <table class="ascii-table">
+      <thead>
+        <tr>
+          <th>{{ romanLabel }}</th>
+          <th>{{ numberLabel }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>I</strong></td><td>1</td></tr>
+        <tr><td><strong>V</strong></td><td>5</td></tr>
+        <tr><td><strong>X</strong></td><td>10</td></tr>
+        <tr><td><strong>L</strong></td><td>50</td></tr>
+        <tr><td><strong>C</strong></td><td>100</td></tr>
+        <tr><td><strong>D</strong></td><td>500</td></tr>
+        <tr><td><strong>M</strong></td><td>1000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  {% for start in range(1, 1001, 100) %}
+  <h3>{{ numberLabel }} {{ start }}–{{ start + 99 }}</h3>
+  <div class="table-responsive">
+    <table class="ascii-table roman-chart">
+      <thead>
+        <tr>
+          {% for column in range(4) %}<th>{{ numberLabel }}</th><th>{{ romanLabel }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for offset in range(25) %}
+        <tr>
+          {% for column in range(4) %}
+            {% set number = start + offset + 25 * column %}
+            <td>{{ number }}</td><td>{{ number | romanNumeral }}</td>
+          {% endfor %}
+        </tr>
         {% endfor %}
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
 </div>
-{% endfor %}
+<script>
+  (function () {
+    var root = document.querySelector('[data-ref-search]');
+    if (!root) return;
+    var input = root.querySelector('.ref-search-input');
+    var countEl = root.querySelector('.ref-search-count');
+    var sections = Array.from(root.querySelectorAll('.table-responsive')).map(function (wrap) {
+      var heading = wrap.previousElementSibling && wrap.previousElementSibling.tagName === 'H3' ? wrap.previousElementSibling : null;
+      var rows = Array.from(wrap.querySelectorAll('tbody tr')).map(function (tr) {
+        return {
+          el: tr,
+          text: Array.from(tr.cells, function (cell) { return cell.textContent; }).join(' ').toLowerCase()
+        };
+      });
+      return { wrap: wrap, heading: heading, rows: rows };
+    });
+    var total = sections.reduce(function (sum, s) { return sum + s.rows.length; }, 0);
+    function filter() {
+      var q = input.value.trim().toLowerCase();
+      var visible = 0;
+      sections.forEach(function (section) {
+        var sectionVisible = 0;
+        section.rows.forEach(function (row) {
+          var match = !q || row.text.indexOf(q) !== -1;
+          row.el.hidden = !match;
+          if (match) sectionVisible += 1;
+        });
+        section.wrap.hidden = sectionVisible === 0;
+        if (section.heading) section.heading.hidden = sectionVisible === 0;
+        visible += sectionVisible;
+      });
+      if (countEl) countEl.textContent = visible + ' / ' + total;
+    }
+    input.addEventListener('input', filter);
+    filter();
+  })();
+</script>

@@ -12,7 +12,6 @@ permalink: "/cn/image-to-base64.html"
   <link rel="stylesheet" href="/css/tool.css?v={{ site.assetVersion }}">
   <link rel="stylesheet" href="/assets/codemirror/5.65.21/lib/codemirror.css">
   <script src="/assets/codemirror/5.65.21/lib/codemirror.js"></script>
-  <script src="/assets/codemirror/5.65.21/mode/xml/xml.js"></script>
 {% endblock %}
 
 {% block tool_content %}
@@ -34,7 +33,7 @@ permalink: "/cn/image-to-base64.html"
     <!-- Toolbar -->
     <div class="pane-toolbar">
       <div class="pane-toolbar-left">
-        <button class="btn btn-primary" id="btn-clear" type="button">
+        <button class="btn btn-ghost" id="btn-clear" type="button">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
           {{ t.ui.clear }}
         </button>
@@ -46,7 +45,7 @@ permalink: "/cn/image-to-base64.html"
         </button>
         <button class="btn btn-ghost" id="btn-download" type="button">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          {{ t.ui.saveResult }}
+          {{ t.ui.download }}
         </button>
       </div>
     </div>

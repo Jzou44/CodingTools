@@ -8,12 +8,19 @@ permalink: "/jp/character-count.html"
 
 {% extends "tool-layout.njk" %}
 
-{% import "macros/editor.njk" as editor %}
 {% import "macros/toolbar.njk" as toolbar %}
 {% import "macros/status-bar.njk" as status %}
 
 {% block tool_content %}
-  {{ editor.inputEditor(toolData.inputPlaceholder, t.ui.input) }}
+  <div class="pane-card pane-card--input tool-editor-input editor-no-gutter">
+    <div class="pane-label">
+      <span><span class="pane-label-dot pane-label-dot--accent"></span>{{ t.ui.input }}</span>
+    </div>
+    <div class="pane-editor-wrapper">
+      <div class="pane-line-numbers" id="input-line-numbers" aria-hidden="true">1</div>
+      <textarea class="pane-editor" id="input-editor" spellcheck="false" rows="12" placeholder="{{ toolData.inputPlaceholder }}" aria-label="{{ t.ui.input }}"></textarea>
+    </div>
+  </div>
 
   {% call toolbar.toolbar(t.ui.clear, t.ui.copy, t.ui.download) %}
   {% endcall %}

@@ -33,14 +33,14 @@
   justify-content: center;
   position: relative;
   z-index: 1;
-  box-shadow: 0 2px 8px rgba(45, 106, 79, 0.3);
+  box-shadow: 0 2px 8px rgba(33, 77, 62, 0.3);
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .roman-arrow-icon:hover {
   transform: scale(1.08);
-  box-shadow: 0 4px 12px rgba(45, 106, 79, 0.4);
+  box-shadow: 0 4px 12px rgba(33, 77, 62, 0.4);
 }
 
 .roman-toolbar {

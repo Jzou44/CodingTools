@@ -1,12 +1,12 @@
 .image-workbench {
   display: grid;
-  gap: 16px;
+  gap: 12px;
 }
 
 .image-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 16px;
+  gap: 14px;
   align-items: start;
 }
 
@@ -14,7 +14,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 18px;
+  padding: 16px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -23,7 +23,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -32,13 +32,13 @@
 }
 
 .image-dropzone {
-  min-height: 148px;
+  min-height: 128px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 28px;
+  gap: 8px;
+  padding: 20px;
   border: 2px dashed var(--border);
   border-radius: 8px;
   background: var(--code-bg);
@@ -72,7 +72,8 @@
 
 .preview-box,
 .result-preview {
-  min-height: 240px;
+  position: relative;
+  min-height: 200px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -91,14 +92,49 @@
 .preview-box img,
 .result-preview img {
   max-width: 100%;
-  max-height: 420px;
+  max-height: 400px;
   display: block;
   object-fit: contain;
 }
 
+.preview-box img:not([src]),
+.preview-box img[src=""],
+.result-preview img:not([src]),
+.result-preview img[src=""],
+.crop-stage img:not([src]),
+.crop-stage img[src=""] {
+  display: none;
+}
+
+.preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.preview-placeholder svg {
+  width: 28px;
+  height: 28px;
+  opacity: 0.65;
+}
+
+.preview-box:has(img[src]:not([src=""])) .preview-placeholder,
+.result-preview:has(img[src]:not([src=""])) .preview-placeholder,
+.crop-stage:has(img[src]:not([src=""])) .preview-placeholder {
+  display: none;
+}
+
 .crop-stage {
   position: relative;
-  min-height: 320px;
+  min-height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -121,7 +157,7 @@
   position: absolute;
   display: none;
   border: 2px solid var(--accent);
-  background: rgba(37, 99, 235, 0.14);
+  background: rgba(167, 68, 40, 0.16);
   box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
   cursor: move;
   touch-action: none;
@@ -151,7 +187,7 @@
 
 .control-stack {
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
 .control-row {

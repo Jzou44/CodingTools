@@ -5,11 +5,13 @@
     <h2>{{ intro.question }}</h2>
     <p class="geo-intro-answer">{{ intro.answer | safe }}</p>
 
+    {% if intro.bullets and intro.bullets.length and not (intro.answer in intro.bullets[0]) %}
     <ul class="description-list geo-intro-list">
       {% for item in intro.bullets %}
       <li>{{ item | safe }}</li>
       {% endfor %}
     </ul>
+    {% endif %}
 
     <div class="table-responsive geo-intro-table">
       <table class="description-table">
@@ -22,6 +24,7 @@
         </thead>
         <tbody>
           {% for row in intro.rows %}
+          {% if row.value != intro.answer %}
           <tr>
             <td>{{ row.label }}</td>
             <td>{{ row.value | safe }}</td>
@@ -35,6 +38,7 @@
               {% endif %}
             </td>
           </tr>
+          {% endif %}
           {% endfor %}
         </tbody>
       </table>
