@@ -20,12 +20,13 @@
   --cat-image: #7c6a5b;
   --cat-formatter: #214d3e;
   --cat-internet: #3d7a8a;
-  --cat-hash: #b8860b;
+  --cat-hash: #8a6508;
   --cat-number: #214d3e;
   --cat-text: #8b4a5e;
   --border: #d9ded6;
   --success: #2d6a4f;
-  --error: #a74428;
+  --error: #b42318;
+  --error-bg: #fdecea;
   --code-bg: #f5f6f1;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -282,7 +283,7 @@ img {
 
 [data-category="image-utilities"] .category-icon { background: #f0ebe4; color: #7c6a5b; }
 [data-category="formatter-minifier"] .category-icon { background: #e4ece3; color: #214d3e; }
-[data-category="hash-cryptography"] .category-icon { background: #faf0d4; color: #b8860b; }
+[data-category="hash-cryptography"] .category-icon { background: #faf0d4; color: #8a6508; }
 [data-category="number-conversion"] .category-icon { background: #e4ece3; color: #214d3e; }
 [data-category="string-text-utilities"] .category-icon { background: #f5e8ee; color: #8b4a5e; }
 
@@ -369,7 +370,7 @@ img {
 
 [data-category="image-utilities"] .tool-card:hover    { border-color: #7c6a5b; border-left: 3px solid #7c6a5b; box-shadow: 0 8px 24px rgba(124, 106, 91, 0.15); }
 [data-category="formatter-minifier"] .tool-card:hover { border-color: #214d3e; border-left: 3px solid #214d3e; box-shadow: 0 8px 24px rgba(33, 77, 62, 0.15); }
-[data-category="hash-cryptography"] .tool-card:hover  { border-color: #b8860b; border-left: 3px solid #b8860b; box-shadow: 0 8px 24px rgba(184, 134, 11, 0.15); }
+[data-category="hash-cryptography"] .tool-card:hover  { border-color: #8a6508; border-left: 3px solid #8a6508; box-shadow: 0 8px 24px rgba(138, 101, 8, 0.15); }
 [data-category="number-conversion"] .tool-card:hover  { border-color: #214d3e; border-left: 3px solid #214d3e; box-shadow: 0 8px 24px rgba(33, 77, 62, 0.15); }
 [data-category="string-text-utilities"] .tool-card:hover { border-color: #8b4a5e; border-left: 3px solid #8b4a5e; box-shadow: 0 8px 24px rgba(139, 74, 94, 0.15); }
 
@@ -668,7 +669,9 @@ img {
   transition: all 0.15s ease;
   border: none;
   outline: none;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
 }
 
 .btn:focus-visible,
@@ -677,7 +680,7 @@ img {
 .code-block-copy:focus-visible,
 .tool-card:focus-visible,
 .footer-languages a:focus-visible {
-  outline: 3px solid rgba(167, 68, 40, 0.45);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   box-shadow: 0 0 0 1px var(--surface);
 }

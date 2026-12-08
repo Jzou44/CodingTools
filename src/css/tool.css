@@ -84,7 +84,7 @@
 }
 
 .sidebar-toggle:focus-visible {
-  outline: 3px solid rgba(167, 68, 40, 0.22);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -147,7 +147,7 @@
 .code-block-copy:focus-visible,
 [role="button"]:focus-visible,
 #btn-convert[tabindex]:focus-visible {
-  outline: 3px solid rgba(167, 68, 40, 0.45);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   box-shadow: 0 0 0 1px var(--surface);
 }
@@ -498,7 +498,7 @@ table.description-table tbody tr:last-child td {
 
 .footer-tagline {
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-bottom: 20px;
 }
 
