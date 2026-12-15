@@ -64,6 +64,43 @@
   color: var(--text-muted);
 }
 
+[data-image-resize]:not(.has-image) :is(.image-grid, .metric-grid, .status-meta) {
+  display: none;
+}
+
+body[data-tool] .tool-workspace [data-image-resize]:not(.has-image) .image-dropzone {
+  min-height: clamp(200px, 30vh, 280px);
+  gap: 12px;
+}
+
+[data-image-resize]:not(.has-image) .image-dropzone svg {
+  box-sizing: content-box;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--forest);
+}
+
+body[data-tool] .tool-workspace [data-image-resize].has-image .image-dropzone {
+  display: grid;
+  grid-template-columns: auto minmax(0, max-content);
+  min-height: 0;
+  padding-block: 12px;
+  gap: 2px 14px;
+  text-align: left;
+}
+
+[data-image-resize].has-image .image-dropzone svg {
+  grid-row: span 2;
+  color: var(--forest);
+}
+
+body[data-tool] .tool-workspace [data-image-resize] .status-bar {
+  flex-direction: row;
+  padding-top: 0;
+}
+
 .preview-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -294,6 +331,32 @@
   }
 }
 
+/* Keep both resized-image previews and dimension fields in view side by side. */
+[data-image-resize] :is(.preview-pair, .control-row) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-image-resize] .preset-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+body[data-tool] .tool-workspace [data-image-resize] .preset-row .btn {
+  flex: 1 0 56px;
+  min-width: max-content;
+  padding-inline: 8px;
+}
+
+[data-image-resize] .image-actions .btn {
+  flex: 1 0 auto;
+}
+
+@media (max-width: 374px) {
+  body[data-tool] .tool-workspace [data-image-resize] .preset-row .btn {
+    flex-basis: 26%;
+  }
+}
+
 @media (max-width: 560px) {
   .image-panel {
     padding: 14px;
@@ -311,5 +374,13 @@
 
   .crop-stage {
     min-height: 260px;
+  }
+
+  [data-image-resize] .preview-box {
+    min-height: 120px;
+  }
+
+  [data-image-resize] .preview-box img {
+    max-height: 40vw;
   }
 }

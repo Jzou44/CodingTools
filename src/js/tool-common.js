@@ -374,6 +374,9 @@ var ToolCommon = (function () {
   function initInteractiveControls(root) {
     var scope = root || document;
     var inputCard = scope.querySelector('.tool-editor-input');
+    var inputLabel = inputCard && inputCard.querySelector('.pane-label');
+    var source = scope.querySelector('[data-single-input-mode]');
+    if (inputLabel && source) inputLabel.append(source);
     var actions = scope.querySelector('.tool-editor-actions');
     if (inputCard && actions) {
       var outputCard = scope.querySelector('.tool-editor-output > .pane-card');

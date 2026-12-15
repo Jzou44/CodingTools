@@ -14,6 +14,7 @@
     "clean": "node scripts/clean-dist.js",
     "build": "npm run clean && eleventy && node scripts/optimize-assets.js",
     "test:assets": "node --test scripts/test-optimize-assets.js",
+    "test:homepage": "node scripts/test-homepage.js",
     "test:text-pages": "node scripts/test-text-tool-pages.js",
     "test:formatter-pages": "node scripts/test-formatter-pages.js",
     "test:nslookup-pages": "node scripts/test-nslookup-pages.js",

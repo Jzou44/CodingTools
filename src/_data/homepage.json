@@ -1,10 +1,10 @@
 {
   "en": {
-    "badge": "Free & Open Source",
+    "intro": "{count} free, open-source tools in your browser",
     "title": "The Developer Toolbox",
     "subtitle": "60+ free, browser-based tools that save you time. Format JSON, generate hashes, convert numbers, compress images, and much more.",
     "tagline": "Built for developers, by developers",
-    "searchPlaceholder": "Search tools...",
+    "searchPlaceholder": "Search tools (JSON, Base64…)",
     "categories": {
       "image-utilities": "Image Utilities",
       "formatter-minifier": "Formatter & Minifier",
@@ -95,11 +95,11 @@
     }
   },
   "cn": {
-    "badge": "免费开源",
+    "intro": "{count} 款免费开源工具，打开浏览器就能用",
     "title": "开发者工具箱",
     "subtitle": "60+ 款免费浏览器工具，助您节省时间。格式化 JSON、生成哈希、转换数字、压缩图片等。",
     "tagline": "为开发者打造，由开发者维护",
-    "searchPlaceholder": "搜索工具...",
+    "searchPlaceholder": "搜索工具，如 JSON、Base64",
     "categories": {
       "image-utilities": "图片工具",
       "formatter-minifier": "格式化与压缩",
@@ -190,11 +190,11 @@
     }
   },
   "tw": {
-    "badge": "免費開源",
+    "intro": "{count} 款免費開源工具，打開瀏覽器就能用",
     "title": "開發者工具箱",
     "subtitle": "60+ 款免費瀏覽器工具，助您節省時間。格式化 JSON、產生雜湊、轉換數字、壓縮圖片等。",
     "tagline": "為開發者打造，由開發者維護",
-    "searchPlaceholder": "搜尋工具...",
+    "searchPlaceholder": "搜尋工具，例如 JSON、Base64",
     "categories": {
       "image-utilities": "圖片工具",
       "formatter-minifier": "格式化與壓縮",
@@ -285,11 +285,11 @@
     }
   },
   "jp": {
-    "badge": "無料・オープンソース",
+    "intro": "ブラウザで使える無料のオープンソースツール {count} 種",
     "title": "開発者ツールボックス",
     "subtitle": "60以上の無料ブラウザツールで時短を。JSON整形、ハッシュ生成、数値変換、画像圧縮など。",
     "tagline": "開発者のための、開発者によるツール",
-    "searchPlaceholder": "ツールを検索...",
+    "searchPlaceholder": "ツールを検索（JSON など）",
     "categories": {
       "image-utilities": "画像ツール",
       "formatter-minifier": "整形・圧縮",
@@ -380,11 +380,11 @@
     }
   },
   "kr": {
-    "badge": "무료 오픈소스",
+    "intro": "브라우저에서 쓰는 무료 오픈 소스 도구 {count}개",
     "title": "개발자 도구함",
     "subtitle": "60개 이상의 무료 브라우저 도구로 시간을 절약하세요. JSON 포맷, 해시 생성, 숫자 변환, 이미지 압축 등.",
     "tagline": "개발자를 위한, 개발자에 의한 도구",
-    "searchPlaceholder": "도구 검색...",
+    "searchPlaceholder": "도구 검색 (예: JSON, Base64)",
     "categories": {
       "image-utilities": "이미지 도구",
       "formatter-minifier": "포맷 및 압축",
@@ -475,11 +475,11 @@
     }
   },
   "fr": {
-    "badge": "Gratuit et open source",
+    "intro": "{count} outils gratuits et open source dans votre navigateur",
     "title": "La boîte à outils du développeur",
     "subtitle": "60+ outils gratuits dans le navigateur pour gagner du temps. Formatez JSON, générez des hachages, convertissez des nombres, compressez des images, et plus encore.",
     "tagline": "Conçu pour les développeurs, par les développeurs",
-    "searchPlaceholder": "Rechercher des outils...",
+    "searchPlaceholder": "Rechercher JSON, Base64…",
     "categories": {
       "image-utilities": "Outils image",
       "formatter-minifier": "Formateur & Minifieur",
@@ -570,11 +570,11 @@
     }
   },
   "de": {
-    "badge": "Kostenlos & Open Source",
+    "intro": "{count} kostenlose Open-Source-Tools im Browser",
     "title": "Die Entwickler-Werkzeugkiste",
     "subtitle": "60+ kostenlose Browser-Tools, die Ihnen Zeit sparen. JSON formatieren, Hashes generieren, Zahlen konvertieren, Bilder komprimieren und mehr.",
     "tagline": "Für Entwickler, von Entwicklern",
-    "searchPlaceholder": "Tools suchen...",
+    "searchPlaceholder": "Tools suchen (z. B. JSON)",
     "categories": {
       "image-utilities": "Bild-Tools",
       "formatter-minifier": "Formatierer & Minifizierer",
@@ -665,11 +665,11 @@
     }
   },
   "es": {
-    "badge": "Gratuito y código abierto",
+    "intro": "{count} herramientas gratuitas de código abierto en tu navegador",
     "title": "La caja de herramientas del desarrollador",
     "subtitle": "60+ herramientas gratuitas en el navegador que le ahorran tiempo. Formatee JSON, genere hashes, convierta números, comprima imágenes y más.",
     "tagline": "Hecho para desarrolladores, por desarrolladores",
-    "searchPlaceholder": "Buscar herramientas...",
+    "searchPlaceholder": "Buscar JSON, Base64…",
     "categories": {
       "image-utilities": "Utilidades de imagen",
       "formatter-minifier": "Formateador y Minificador",
@@ -760,11 +760,11 @@
     }
   },
   "pt": {
-    "badge": "Gratuito e código aberto",
+    "intro": "{count} ferramentas gratuitas de código aberto no navegador",
     "title": "A caixa de ferramentas do desenvolvedor",
     "subtitle": "60+ ferramentas gratuitas no navegador que economizam seu tempo. Formate JSON, gere hashes, converta números, comprima imagens e mais.",
     "tagline": "Feito para desenvolvedores, por desenvolvedores",
-    "searchPlaceholder": "Pesquisar ferramentas...",
+    "searchPlaceholder": "Buscar JSON, Base64…",
     "categories": {
       "image-utilities": "Ferramentas de imagem",
       "formatter-minifier": "Formatador e Minificador",

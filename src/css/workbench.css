@@ -29,18 +29,18 @@ body[data-tool] .tool-header {
   align-items: center;
   justify-content: flex-start;
   gap: 17px;
-  padding: 7px 0 25px;
-  margin: 0 0 22px;
+  padding: 6px 0 18px;
+  margin: 0 0 16px;
   border-bottom: 1px solid #cdd3c8;
   color: #183d30;
 }
 body[data-tool] .tool-header h1 {
-  font: 600 clamp(29px, 3.5vw, 48px)/1.16 'Fraunces', Georgia, serif;
+  font: 600 clamp(26px, 3vw, 40px)/1.16 'Fraunces', Georgia, serif;
   letter-spacing: -.035em;
   color: inherit;
   overflow-wrap: anywhere;
 }
-body[data-tool] .tool-header p { margin: 9px 0 0; font-size: 15px; line-height: 1.6; color: #5b635c; max-width: 80ch; }
+body[data-tool] .tool-header p { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: #5b635c; max-width: 80ch; }
 .tool-identity-icon {
   display: grid;
   place-items: center;
@@ -142,19 +142,23 @@ body[data-tool] .tool-workspace .single-input-source-subtitle { font-size: 11px;
 body[data-tool] .tool-workspace .single-input-mode-row { border-radius: 7px; }
 body[data-tool] .tool-workspace .single-input-mode { border-radius: 6px; font-size: 12px; }
 .workspace-modes {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  gap: 0 12px;
-  margin-bottom: 16px;
+  gap: 6px 12px;
+  margin-bottom: 12px;
   border-bottom: 1px solid #cdd3c8;
 }
-body[data-tool] .workspace-modes .single-input-source-card { display: contents; }
-body[data-tool] .workspace-modes .single-input-source-head { justify-self: end; margin: 0 0 4px; }
-.workspace-modes .single-file-panel { grid-column: 1 / -1; margin: 8px 0 12px; }
-body[data-tool] .workspace-modes:has([data-batch-tab="batch"][aria-selected="true"]) .single-input-source-card { display: none; }
+body[data-tool] :is(.workspace-modes, .pane-label) .single-input-source-card { display: contents; }
+body[data-tool] .workspace-modes :is(.single-input-source-head, .format-options-bar) { margin: 0 0 4px; }
+body[data-tool] .workspace-modes .format-options-bar select { min-width: 100px; }
+body[data-tool] .workspace-modes:has([data-batch-tab="batch"][aria-selected="true"]) :is(.single-input-source-card, [data-format-mode="single"]),
+body[data-tool] .workspace-modes:has([data-batch-tab="single"][aria-selected="true"]) [data-format-mode="batch"] { display: none; }
+:is(.workspace-modes, .pane-label) .single-file-panel { flex: 0 0 100%; min-width: 0; margin: 4px 0 8px; }
+body[data-tool] .pane-label .single-input-source-title { display: none; }
 body[data-tool] .tool-workspace .batch-tabs {
-  display: flex; gap: 6px; padding: 0; margin: 0;
+  display: flex; align-self: stretch; width: auto; gap: 6px; padding: 0; margin: 0;
   background: transparent; border: 0; border-radius: 0;
 }
 body[data-tool] .tool-workspace .batch-tab {
@@ -208,7 +212,7 @@ body[data-tool] .description-section table tbody tr:nth-child(even) { background
 body[data-tool='ascii-table'] .tool-workspace, body[data-tool='roman-numerals-chart'] .tool-workspace { display: none; }
 body[data-tool='ascii-table'] .description-section, body[data-tool='roman-numerals-chart'] .description-section { margin-top: 0; }
 /* Macro editors opt into split view; custom tools preserve their own flow. */
-@media (min-width: 1100px) {
+@media (min-width: 860px) {
   body[data-tool] :is(.batch-panel, .tool-workspace):has(> .tool-editor-input):has(> .tool-editor-output) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
   body[data-tool] :is(.batch-panel, .tool-workspace):has(> .tool-editor-input):has(> .tool-editor-output) > * { grid-column: 1 / -1; }
   body[data-tool] :is(.batch-panel, .tool-workspace) > .tool-editor-input { grid-column: 1 !important; grid-row: 10; }
@@ -220,13 +224,14 @@ body[data-tool='ascii-table'] .description-section, body[data-tool='roman-numera
 .hash-comparison input { width: 100%; }
 .hash-comparison p { margin: 8px 0 0; }
 .hash-comparison p:empty { margin: 0; }
-@media (max-width: 1099px) {
+@media (max-width: 859px) {
   body[data-tool] .tool-editor-output { margin-top: 12px; }
 }
 @media (max-width: 1100px) {
   body[data-tool] .tool-workspace .image-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 1024px) {
+@media (max-width: 1099px) {
+  body[data-tool] .tool-layout { flex-direction: column; }
   body[data-tool] .tool-main { width: 100%; }
   body[data-tool] .tool-sidebar { width: 100%; padding: 16px; border: 1px solid var(--border); background: white; border-radius: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   body[data-tool] .tool-layout.sidebar-collapsed .tool-sidebar { display: none; }
@@ -239,10 +244,11 @@ body[data-tool='ascii-table'] .description-section, body[data-tool='roman-numera
 @media (max-width: 600px) {
   body[data-tool] .main-content { padding: 0 14px 32px; }
   body[data-tool] .navbar > .inner { padding-inline: 14px; }
-  body[data-tool] .tool-header { flex-wrap: nowrap; gap: 12px; padding: 4px 0 16px; margin-bottom: 12px; }
+  body[data-tool] .tool-header { flex-wrap: nowrap; gap: 12px; padding: 0 0 12px; margin-bottom: 10px; }
+  body[data-tool] .tool-header:has(+ .tool-layout .workspace-modes) { margin-bottom: 0; }
   body[data-tool] .tool-identity-icon { width: 38px; }
   body[data-tool] .tool-identity-icon svg { width: 25px; height: 25px; }
-  body[data-tool] .tool-header p { margin-top: 8px; font-size: 13px; }
+  body[data-tool] .tool-header p { margin-top: 4px; font-size: 13px; }
   body[data-tool] .sidebar-toggle { min-height: 44px; padding: 8px; }
   body[data-tool] .sidebar-toggle-label { display: inline; white-space: normal; }
   body[data-tool] .tool-workspace { padding: 0; }
@@ -289,9 +295,12 @@ body[data-tool] .tool-workspace .text-diff-highlight-line { min-height: 1.75em; 
 
 /* Compact source controls; their explanatory text remains available to assistive technology. */
 body[data-tool] .tool-workspace .single-input-source-head { justify-content: flex-start; gap: 14px; flex-wrap: wrap; }
+body[data-tool] .pane-label .single-input-source-head { gap: 0; }
+body[data-tool] .single-file-picker:has(input:focus-visible) { outline: 2px solid var(--forest); outline-offset: 2px; }
 body[data-tool] .tool-workspace .single-input-source-subtitle { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 body[data-tool] .tool-workspace .single-input-mode-row { padding: 2px; border: 1px solid var(--border); background: #edf0e9; box-shadow: none; gap: 2px; }
 body[data-tool] .tool-workspace .single-input-mode { min-height: 32px; padding: 5px 14px; border: 1px solid transparent; }
+body[data-tool] .pane-label .single-input-mode { min-width: 56px; padding-inline: 10px; flex: 1 0 auto; white-space: nowrap; }
 body[data-tool] .tool-workspace .single-input-mode.is-active { border-color: var(--border); background: #fff; box-shadow: none; }
 body[data-tool] .tool-workspace .pane-editor-wrapper { background: #f8f9f5; }
 body[data-tool] .tool-workspace .pane-card .CodeMirror { background: #fff; }
@@ -311,7 +320,8 @@ body[data-tool] .tool-workspace :is(.tool-editor-input, .tool-editor-output > .p
 }
 body[data-tool] .tool-workspace :is(.tool-editor-input, .tool-editor-output) .pane-label {
   margin: 0;
-  padding: 12px 16px;
+  padding: 3px 14px;
+  min-height: 50px;
   color: #304536;
   background: #f2f3ed;
   font-size: 14px;
@@ -362,14 +372,16 @@ body[data-tool] :is(.tool-editor-input, .tool-editor-output) .pane-label-dot {
   body[data-tool] .category-list a { min-height: 44px; }
   body[data-tool] .tool-workspace .tool-editor-input .pane-editor,
   body[data-tool] .tool-workspace .tool-editor-output .pane-editor { height: 20svh; }
-  .workspace-modes { grid-template-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 10px; }
-  body[data-tool] .workspace-modes .single-input-source-head { justify-self: start; }
+  .workspace-modes { gap: 6px 8px; margin-bottom: 10px; }
+  body[data-tool] .tool-workspace .batch-tab { padding-inline: 12px; }
+  body[data-tool] .tool-workspace .workspace-modes .format-options-bar select { min-height: 44px; padding-inline: 4px; }
+  body[data-tool] .workspace-modes .format-options-bar { margin: 2px 0; }
   body[data-tool] .tool-workspace :is(.tool-editor-input, .tool-editor-output) :is(.pane-editor, .pane-line-numbers) { font-size: 16px; }
 }
 
 body[data-tool] .tool-editor-input .pane-label { flex-wrap: wrap; gap: 4px 10px; }
-.editor-keyboard-hint { display: none; font-size: 12px; font-weight: 400; }
-@media (hover: hover) and (pointer: fine) {
+.editor-keyboard-hint { display: none; flex: 1; text-align: center; font-size: 12px; line-height: 1.18; font-weight: 400; letter-spacing: 0; }
+@media (min-width: 601px) and (hover: hover) and (pointer: fine) {
   .editor-keyboard-hint { display: inline; visibility: hidden; }
   .tool-editor-input:has(.pane-editor:focus-visible) .editor-keyboard-hint { visibility: visible; }
   .tool-editor-actions .btn-primary[data-shortcut]::after {
@@ -395,6 +407,8 @@ body[data-tool="json-formatter"] .tool-workspace .tool-editor-output #output-edi
   padding: 15px 14px 15px 47px;
   resize: none;
 }
+/* Only the empty-state message can wrap. Formatted code stays aligned with its overlay. */
+body[data-tool="json-formatter"] #output-editor:placeholder-shown { white-space: pre-wrap; overflow-wrap: anywhere; }
 .json-colors {
   position: absolute;
   inset: 0 0 0 36px;

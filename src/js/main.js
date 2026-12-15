@@ -10,7 +10,7 @@
   var empty = document.getElementById('search-empty');
   var selected = 'all';
   function normalize(value) { return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[-_]/g, ' '); }
-  var searchText = cards.map(function (card) { return normalize(card.textContent + ' ' + card.dataset.search); });
+  var searchText = cards.map(function (card) { return normalize(card.querySelector('.tool-card-name').textContent + ' ' + card.dataset.search); });
   function filter() {
     var words = normalize(input.value).trim().split(/\s+/).filter(Boolean);
     var count = 0;
@@ -19,13 +19,17 @@
       card.hidden = !matches;
       if (matches) count += 1;
     });
-    sections.forEach(function (section) { section.hidden = !section.querySelector('.tool-card:not([hidden])'); });
+    sections.forEach(function (section) {
+      var visible = section.querySelectorAll('.tool-card:not([hidden])').length;
+      section.hidden = visible === 0;
+      section.querySelector('.category-total').textContent = visible;
+    });
     filters.forEach(function (button) {
       var active = button.dataset.filter === selected;
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    status.textContent = status.dataset.template.replace('{count}', count);
+    status.textContent = words.length || selected !== 'all' ? status.dataset.template.replace('{count}', count) : '';
     empty.hidden = count !== 0;
   }
   input.addEventListener('input', filter);

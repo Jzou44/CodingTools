@@ -191,6 +191,7 @@
         });
       </script>
       {% endif %}
+      {% import "macros/format-options.njk" as formatOptions %}
       {% if currentTool in batchEnabledTools %}
       <div class="workspace-modes">
       <div class="batch-tabs" data-batch-tabs role="tablist" aria-label="{{ t.ui.batchProcessing }}">
@@ -249,11 +250,11 @@
       </div>
       {% endif %}
       {% if currentTool in batchEnabledTools %}
+      {{ formatOptions.controls(currentTool, toolData, '', t) }}
+      {{ formatOptions.controls(currentTool, toolData, 'batch-', t) }}
       </div>
       <div class="batch-panel is-active" id="batch-panel-single" data-batch-panel="single" role="tabpanel" aria-labelledby="batch-tab-single">
       {% endif %}
-      {% import "macros/format-options.njk" as formatOptions %}
-      {{ formatOptions.controls(currentTool, toolData, '', t) }}
       {% block tool_content %}{% endblock %}
       {% if currentTool in batchEnabledTools %}
       </div>
@@ -287,7 +288,6 @@
           </div>
           {% endif %}
           {% else %}
-          {{ formatOptions.controls(currentTool, toolData, 'batch-', t) }}
           {% block batch_tool_options %}{% endblock %}
           {% if currentTool in batchUrlTools or currentTool == "case-converter" or currentTool == "regex-replace" or currentTool in batchDelimiterTools %}
           <div class="batch-card">
@@ -549,7 +549,7 @@
       }
 
       var sidebar = document.getElementById('tool-sidebar');
-      var compact = window.matchMedia('(max-width: 1024px)');
+      var compact = window.matchMedia('(max-width: 1099px)');
 
       function syncLayout() {
         var hadFocus = sidebar.contains(document.activeElement);

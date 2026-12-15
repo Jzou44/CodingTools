@@ -5,6 +5,7 @@
   var labelsNode = document.getElementById("image-tool-labels");
   var L = labelsNode ? JSON.parse(labelsNode.textContent) : {};
   var state = { file: null, image: null, originalUrl: "", resultUrl: "", blob: null, mime: "image/png", name: "image" };
+  var workbench = document.querySelector("[data-image-resize]");
   var dropzone = document.getElementById("dropzone");
   var fileInput = document.getElementById("file-input");
   var originalPreview = document.getElementById("original-preview");
@@ -32,6 +33,7 @@
   var fileVersion = 0;
 
   function setStatus(type, text) {
+    statusMessage.parentElement.hidden = !text;
     ToolCommon.updateStatus(statusMessage, statusDot, statusText, type, text);
   }
 
@@ -57,6 +59,7 @@
   }
 
   function enableControls(enabled) {
+    workbench.classList.toggle("has-image", enabled);
     controls.forEach(function (control) {
       control.disabled = !enabled;
     });
@@ -78,6 +81,9 @@
     if (state.resultUrl) URL.revokeObjectURL(state.resultUrl);
     state.resultUrl = "";
     state.blob = null;
+    resultPreview.removeAttribute("src");
+    outputSize.textContent = "-";
+    dimensionMeta.textContent = "-";
   }
 
   function syncPercent() {
@@ -101,8 +107,6 @@
 
   function exportFailed() {
     resetUrls();
-    resultPreview.removeAttribute("src");
-    outputSize.textContent = "-";
     btnDownload.disabled = true;
     setStatus("invalid", L.invalidInput || "Could not export image");
   }
@@ -215,20 +219,18 @@
     resetUrls();
     state = { file: null, image: null, originalUrl: "", resultUrl: "", blob: null, mime: "image/png", name: "image" };
     originalPreview.removeAttribute("src");
-    resultPreview.removeAttribute("src");
     widthInput.value = "";
     heightInput.value = "";
     percentInput.value = 100;
     qualityInput.value = 90;
     qualityValue.textContent = "90%";
     originalSize.textContent = "-";
-    outputSize.textContent = "-";
-    dimensionMeta.textContent = "-";
     formatMeta.textContent = "-";
-    fileSizeMeta.textContent = "-";
+    fileSizeMeta.textContent = "";
     btnDownload.disabled = true;
     enableControls(false);
-    setStatus("idle", L.ready);
+    setStatus("idle", "");
+    dropzone.focus();
   }
 
   dropzone.addEventListener("click", function () { fileInput.click(); });

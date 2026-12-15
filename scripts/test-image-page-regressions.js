@@ -137,7 +137,18 @@ async function run() {
       await visit("image-crop");
       await checkDimensions(page, true);
       await visit("image-resize");
+      const resizePanels = page.locator("[data-image-resize] :is(.image-grid, .metric-grid):visible");
+      assert.equal(await resizePanels.count(), 0);
+      await dropOversize(page);
+      assert.equal(await resizePanels.count(), 0);
       await checkDimensions(page, false);
+      assert.equal(await resizePanels.count(), 2);
+      await page.locator('[data-preset="50"]').click();
+      assert.equal(await page.locator("#width-input").inputValue(), "400");
+      assert.equal(await page.locator("#height-input").inputValue(), "600");
+      await page.locator("#btn-clear").click();
+      assert.equal(await resizePanels.count(), 0);
+      assert.equal(await page.locator("#dropzone").evaluate(el => el === document.activeElement), true);
       await visit("image-to-base64");
       const input = page.locator("#file-input");
       await input.setInputFiles(portrait);

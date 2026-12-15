@@ -1,6 +1,6 @@
 {% macro controls(tool, data, prefix, t) %}
   {% if tool == "sql-formatter" or tool == "sql-minifier" or tool == "xml-minifier" or tool == "json-formatter" %}
-  <div class="format-options-bar">
+  <div class="format-options-bar" data-format-mode="{{ 'batch' if prefix else 'single' }}">
     {% if tool == "json-formatter" %}
       <label class="batch-field" for="{{ prefix }}json-indent">
         <span>{{ t.ui.indentation if t and t.ui else "Indentation" }}</span>

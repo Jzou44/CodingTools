@@ -48,9 +48,16 @@ async function checkJsonWorkbench(page) {
     if (width === 390) assert.ok(right.y > left.y + left.height);
     else assert.ok(right.x >= left.x + left.width);
     await page.locator(".tool-editor-output #btn-copy").click();
-    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
+    // Windows can return CRLF for multi-line clipboard text.
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(copied.replace(/\r\n/g, "\n"), expected);
+    assert.ok(await page.locator(".tool-editor-input .single-input-mode-row").isVisible());
+    assert.ok(await page.locator("#json-indent").isVisible());
+    assert.ok(await page.locator("#batch-json-indent").isHidden());
     await page.locator("#batch-tab-batch").click();
     assert.ok(await page.locator(".single-input-mode-row").isHidden());
+    assert.ok(await page.locator("#json-indent").isHidden());
+    assert.ok(await page.locator("#batch-json-indent").isVisible());
     await page.locator("#batch-tab-single").click();
     assert.ok(await page.locator(".single-input-mode-row").isVisible());
     assert.equal(await output.inputValue(), expected);
@@ -131,7 +138,7 @@ async function checkLanguage(browser, lang) {
         const expected = require("../src/_data/toolData/" + slug + ".json")[lang].exampleCode;
         assert.equal(await get("example-code").textContent(), expected);
         await get("example-copy").click();
-        await page.waitForFunction(async text => await navigator.clipboard.readText() === text, expected);
+        await page.waitForFunction(async text => (await navigator.clipboard.readText()).replace(/\r\n/g, "\n") === text, expected);
       }
       if (slug === "xml-minifier") {
         await get("remove-xml-indent").uncheck();
