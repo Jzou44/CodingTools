@@ -134,7 +134,8 @@ permalink: "/regex-tester.html"
 
         try {
           var regex = new RegExp(pattern, getFlags());
-          var matches = ToolCommon.regexMatches(text, regex);
+          var preview = ToolCommon.regexMatches(text, regex);
+          var matches = preview.matches;
 
           if (matches.length === 0) {
             matchOutput.innerHTML = escapeHtml(text);
@@ -154,9 +155,9 @@ permalink: "/regex-tester.html"
           html += escapeHtml(text.substring(lastIndex));
 
           matchOutput.innerHTML = html;
-          matchCount.textContent = matches.length + (matches.length === 1 ? ' match' : ' matches');
+          matchCount.textContent = preview.count + (matches.length === 1 ? ' match' : ' matches');
           charCount.textContent = ToolCommon.pluralise(text.length, 'character');
-          ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'valid', matches.length + (matches.length === 1 ? ' match found' : ' matches found'));
+          ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'valid', preview.count + (matches.length === 1 ? ' match found' : ' matches found'));
         } catch (e) {
           matchOutput.innerHTML = '<span class="muted">Invalid regex pattern</span>';
           matchCount.textContent = '0 matches';

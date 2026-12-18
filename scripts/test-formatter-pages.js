@@ -9,10 +9,21 @@ const preserved = '<r xml:space="preserve"><a/> <b/></r>';
 const sql = "SELECT '\\' AS s;";
 const xml = "<root>\n  <name>John</name>\n  <age>30</age>\n</root>";
 const compact = "<root><name>John</name><age>30</age></root>";
+const mixed = "<p><b>A</b> <i>B</i></p>";
+const ordered = { p: { "#content": [{ b: "A" }, " ", { i: "B" }] } };
+const conflict = '{"r":{"#content":["a"],"b":1,"#text":"c"}}';
 
 const cases = [
   ["json-minifier", exact, value => assert.equal(value, exact)],
   ["json-to-xml", exact, value => assert.match(value, /<n>9007199254740993<\/n>\s*<m>1e400<\/m>/)],
+  ["json-to-xml", JSON.stringify(ordered), value => assert.equal(value, mixed)],
+  ["xml-to-json", mixed, value => assert.deepEqual(JSON.parse(value), ordered)],
+  ["xml-to-json", "<r><a>1</a><b>2</b><a>3</a></r>", value =>
+    assert.deepEqual(JSON.parse(value).r["#content"], [{ a: "1" }, { b: "2" }, { a: "3" }])],
+  ["xml-to-json", "<r> </r>", value => assert.equal(JSON.parse(value).r, " ")],
+  ["javascript-minifier", "let x=4;let y=x++ / 2;let z=x-- / 2;", value =>
+    assert.equal(value.replace(/\s/g, ""), "letx=4;lety=x++/2;letz=x--/2;")],
+  ["url-decode", "https://e/a+b?q=a+b#x+y", value => assert.equal(value.split("\n")[0], "https://e/a+b?q=a b#x+y")],
   ["javascript-beautifier", "function f(){return\n[1];}", value => assert.match(value, /return\s*[\r\n]\s*\[1\]/)],
   ["javascript-minifier", 'if (true) /[/*]/.test("x");', value => assert.ok(value.includes("/[/*]/"))],
   ["css-minifier", "div :first-child { color: red; }", value => assert.equal(value, "div :first-child{color:red}")],
@@ -76,6 +87,7 @@ async function checkJsonWorkbench(page) {
 }
 
 async function checkLanguage(browser, lang) {
+  const conflictMessage = require("../src/_data/toolData/json-to-xml.json")[lang].xmlContentConflict;
   const context = await browser.newContext();
   await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(origin).origin });
   await context.route("**/*", route => {
@@ -134,6 +146,10 @@ async function checkLanguage(browser, lang) {
         await open(slug);
       }
       check(await run(input));
+      if (slug === "json-to-xml") {
+        assert.equal(await run(conflict), "");
+        assert.ok((await get("status-text").textContent()).includes(conflictMessage));
+      }
       if (["xml-formatter", "xml-minifier", "xml-to-json", "json-to-xml"].includes(slug)) {
         const expected = require("../src/_data/toolData/" + slug + ".json")[lang].exampleCode;
         assert.equal(await get("example-code").textContent(), expected);
@@ -161,6 +177,12 @@ async function checkLanguage(browser, lang) {
       await get("batch-run").click();
       await page.locator(".batch-status-ok").waitFor({ timeout: 3500 });
       check(await page.locator(".batch-output").textContent());
+      if (slug === "json-to-xml") {
+        await get("batch-file-input").setInputFiles({ name: "conflict.json", mimeType: "application/json", buffer: Buffer.from(conflict) });
+        await get("batch-run").click();
+        await page.locator(".batch-status-error").waitFor();
+        assert.equal(await page.locator(".batch-output").textContent(), conflictMessage);
+      }
     }
 
     await open("json-diff");

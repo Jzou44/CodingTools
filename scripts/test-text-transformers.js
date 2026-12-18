@@ -162,7 +162,7 @@ test("XML indentation respects mixed text and inherited xml:space", () => {
   assert.equal(transforms.formatXml('<p>Hello <b>world</b>!</p>'), '<p>Hello <b>world</b>!</p>');
   const data = transforms.xmlToJson('<r xml:space="preserve"><a> </a><b xml:space="default"> </b></r>').r;
   assert.equal(data.a, " ");
-  assert.deepEqual(data.b, {"@attributes": {"xml:space": "default"}});
+  assert.deepEqual(data.b, {"@attributes": {"xml:space": "default"}, "#text": " "});
   assert.equal(transforms.xmlToJson('<r xml:space="preserve"> </r>').r["#text"], " ");
 });
 
@@ -179,6 +179,12 @@ test("SQL string quoting follows the chosen dialect", () => {
 });
 
 test("URL decoding preserves query flags and only parses the query portion", () => {
+  assert.equal(transforms.decodeUrl("https://e/a+b?q=a+b#x+y", true), "https://e/a+b?q=a b#x+y");
+  assert.equal(transforms.decodeUrl("/a+b#x+y?q=a+b", true), "/a+b#x+y?q=a+b");
+  assert.equal(transforms.decodeUrl("a+b/c?x=%2B+y#z+w", true), "a+b/c?x=+ y#z+w");
+  assert.equal(transforms.decodeUrl("q=a+b#x+y", true), "q=a b#x+y");
+  assert.equal(transforms.decodeUrl("a+b", true), "a b");
+  assert.equal(transforms.decodeUrl("?q=a+b", false), "?q=a+b");
   for (const input of ["https://example.test/a?debug", "https://example.test/a=b", "https://example.test/a?#x"]) {
     assert.equal(transforms.decodeUrl(input, true), input);
   }
@@ -196,6 +202,27 @@ test("XML conversion preserves case, attributes, entities, and repeated children
       Item: ["A & B", "C < D"]
     }
   });
+});
+
+test("postfix updates allow division without breaking prefix updates or regex literals", () => {
+  for (const op of ["++", "--"]) {
+    const source = "let x=4;let y=x" + op + " / 2; " + op + "x; /[/*]/.test('/') && y+x";
+    assert.equal(vm.runInNewContext(transforms.minifyJavaScript(source)), vm.runInNewContext(source));
+  }
+});
+
+test("XML round trips interleaved children, inline whitespace and text-only elements", () => {
+  for (const xml of ["<r><a>1</a><b>2</b><a>3</a></r>", "<p><b>A</b> <i>B</i></p>",
+    "<r> </r>", "<r>\n</r>", "<p>Hello<b>A</b>\n<i>B</i></p>"]) {
+    assert.equal(transforms.jsonToXml(transforms.xmlToJson(xml)), xml);
+  }
+  assert.deepEqual(transforms.xmlToJson("<r>\n  <a>1</a>\n  <a>2</a>\n</r>"), { r: { a: ["1", "2"] } });
+});
+
+test("ordered content cannot silently override text or named children", () => {
+  for (const extra of [{ b: 1 }, { "#text": "c" }, { b: 1, "#text": "c" }]) {
+    assert.throws(() => transforms.jsonToXml({ r: { "#content": ["a"], ...extra } }), /#content/);
+  }
 });
 
 test("mixed XML content preserves source order", () => {

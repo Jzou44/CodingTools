@@ -168,7 +168,8 @@ permalink: "/fr/regex-replace.html"
 
         try {
           var regex = new RegExp(pattern, getFlags());
-          var matches = ToolCommon.regexMatches(text, regex);
+          var preview = ToolCommon.regexMatches(text, regex);
+          var matches = preview.matches;
 
           if (matches.length === 0) {
             matchOutput.innerHTML = escapeHtml(text);
@@ -188,9 +189,9 @@ permalink: "/fr/regex-replace.html"
           html += escapeHtml(text.substring(lastIndex));
 
           matchOutput.innerHTML = html;
-          matchCount.textContent = matches.length + '{{ toolData.matchesSuffix }}';
+          matchCount.textContent = preview.count + '{{ toolData.matchesSuffix }}';
           charCount.textContent = ToolCommon.pluralise(text.length, '{{ t.ui.character }}', '{{ t.ui.characters }}');
-          ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'valid', matches.length + '{{ toolData.matchesFoundSuffix }}');
+          ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'valid', preview.count + '{{ toolData.matchesFoundSuffix }}');
         } catch (e) {
           matchOutput.innerHTML = '<span class="muted">{{ toolData.invalidRegex }}</span>';
           matchCount.textContent = '{{ toolData.noMatches }}';
@@ -211,7 +212,9 @@ permalink: "/fr/regex-replace.html"
           var result = text.replace(regex, replacement);
 
           if (result === text) {
-            ToolCommon.updateStatus(statusMessage, statusDot, statusText, 'invalid', '{{ toolData.noMatchesToReplace }}');
+            var matched = new RegExp(pattern, getFlags()).test(text);
+            ToolCommon.updateStatus(statusMessage, statusDot, statusText, matched ? 'valid' : 'invalid',
+              matched ? '{{ toolData.matchedUnchanged }}' : '{{ toolData.noMatchesToReplace }}');
             return;
           }
 

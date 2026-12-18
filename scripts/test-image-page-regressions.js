@@ -114,6 +114,49 @@ async function checkDimensions(page, crop) {
   assert.deepEqual([out.bytes.readUInt32BE(16), out.bytes.readUInt32BE(20)], crop ? [1, 1] : [300, 450]);
 }
 
+async function checkResizeInputs(page) {
+  const png = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 100;
+    canvas.height = 50;
+    return canvas.toDataURL().split(",")[1];
+  });
+  const file = { name: "a.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") };
+  const input = page.locator("#file-input");
+  await input.setInputFiles(file);
+  await page.locator("#btn-download:enabled").waitFor();
+  for (const field of ["width", "height", "percent"]) {
+    await page.fill("#" + field + "-input", "");
+    await page.locator("#status-message.invalid").waitFor();
+    assert.ok(await page.isDisabled("#btn-download"));
+    assert.equal(await page.getAttribute("#result-preview", "src"), null);
+    if (field === "width") assert.equal(await page.inputValue("#height-input"), "50");
+    await page.click('[data-preset="100"]');
+    await page.locator("#btn-download:enabled").waitFor();
+  }
+  await page.fill("#percent-input", "500");
+  assert.equal(await page.inputValue("#percent-input"), "400");
+  const out = await download(page, "#btn-download");
+  assert.deepEqual([out.bytes.readUInt32BE(16), out.bytes.readUInt32BE(20)], [400, 200]);
+  const broken = { ...file, buffer: Buffer.from("invalid") };
+  await input.setInputFiles(broken);
+  await page.locator("#status-message.invalid").waitFor();
+  assert.equal(await page.getAttribute("#original-preview", "src"), null);
+  assert.equal(await page.getAttribute("#result-preview", "src"), null);
+  assert.equal(await page.textContent("#file-size-meta"), "");
+  assert.ok(await page.isDisabled("#btn-download"));
+  await input.setInputFiles(file);
+  await page.locator("#btn-download:enabled").waitFor();
+  await page.click("#btn-clear");
+  await page.click("#batch-tab-batch");
+  await page.fill("#batch-percent", "500");
+  await page.locator("#batch-file-input").setInputFiles([file, { ...broken, name: "broken.png" }]);
+  await page.click("#batch-run");
+  await page.locator(".batch-status-error").waitFor();
+  assert.equal(await page.inputValue("#batch-percent"), "400");
+  assert.match(await page.locator(".batch-output").first().textContent(), /400 x 200/);
+}
+
 async function run() {
   const browser = await chromium.launch({ channel: "chrome" });
   try {
@@ -149,6 +192,7 @@ async function run() {
       await page.locator("#btn-clear").click();
       assert.equal(await resizePanels.count(), 0);
       assert.equal(await page.locator("#dropzone").evaluate(el => el === document.activeElement), true);
+      await checkResizeInputs(page);
       await visit("image-to-base64");
       const input = page.locator("#file-input");
       await input.setInputFiles(portrait);

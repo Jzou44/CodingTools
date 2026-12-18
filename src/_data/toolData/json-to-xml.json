@@ -7,6 +7,7 @@
     "categoryName": "Formatter & Minifier",
     "inputPlaceholder": "Paste JSON to convert...",
     "outputPlaceholder": "XML output will appear here...",
+    "xmlContentConflict": "Only @attributes may appear alongside #content. Put text and child elements inside #content.",
     "descTitle": "Convert JSON data into XML elements",
     "descParas": [
       "<strong>JSON to XML Converter transforms parsed JSON into XML markup for systems, examples, and integrations that expect XML.</strong> It is useful when prototyping SOAP-style payloads, legacy imports, XML fixtures, or documentation samples.",
@@ -39,6 +40,7 @@
     "categoryName": "格式化与压缩",
     "inputPlaceholder": "粘贴要转换的 JSON...",
     "outputPlaceholder": "XML 输出将在此显示...",
+    "xmlContentConflict": "#content 只能与 @attributes 并列。请将文本和子元素放入 #content 数组。",
     "descTitle": "将 JSON 数据转换为 XML 元素",
     "descParas": [
       "<strong>JSON 转 XML 会把解析后的 JSON 转成 XML 标记，供需要 XML 的系统、示例和集成使用。</strong> 适合用于 SOAP 风格载荷、旧系统导入、XML 测试数据或文档示例的原型。",
@@ -71,6 +73,7 @@
     "categoryName": "格式化與壓縮",
     "inputPlaceholder": "貼上要轉換的 JSON...",
     "outputPlaceholder": "XML 輸出將在此顯示...",
+    "xmlContentConflict": "#content 只能與 @attributes 並列。請將文字和子元素放入 #content 陣列。",
     "descTitle": "將 JSON 資料轉換為 XML 元素",
     "descParas": [
       "<strong>JSON 轉 XML 會把解析後的 JSON 轉成 XML 標記，供需要 XML 的系統、範例和整合使用。</strong> 適合用於 SOAP 風格負載、舊系統匯入、XML 測試資料或文件範例的原型。",
@@ -103,6 +106,7 @@
     "categoryName": "整形と圧縮",
     "inputPlaceholder": "変換する JSON を貼り付け...",
     "outputPlaceholder": "XML 出力がここに表示されます...",
+    "xmlContentConflict": "#content と併用できるのは @attributes のみです。テキストと子要素は #content 配列に入れてください。",
     "descTitle": "JSON データを XML 要素に変換する",
     "descParas": [
       "<strong>JSON から XML は、解析済みの JSON を XML マークアップへ変換し、XML を必要とするシステム、サンプル、連携で使える形にします。</strong> SOAP 形式のペイロード、レガシーインポート、XML テストデータ、ドキュメント例のプロトタイプ作成に役立ちます。",
@@ -135,6 +139,7 @@
     "categoryName": "포맷 및 압축",
     "inputPlaceholder": "변환할 JSON을 붙여넣으세요...",
     "outputPlaceholder": "XML 출력이 여기에 표시됩니다...",
+    "xmlContentConflict": "#content와 함께 사용할 수 있는 키는 @attributes뿐입니다. 텍스트와 하위 요소는 #content 배열에 넣으세요.",
     "descTitle": "JSON 데이터를 XML 요소로 변환",
     "descParas": [
       "<strong>JSON to XML 변환기는 구문 분석된 JSON을 XML 마크업으로 변환하여 XML이 필요한 시스템, 예제, 통합에서 사용할 수 있게 합니다.</strong> SOAP 스타일 페이로드, 레거시 가져오기, XML 테스트 데이터, 문서 샘플의 프로토타입을 만들 때 유용합니다.",
@@ -167,6 +172,7 @@
     "categoryName": "Formatage et minification",
     "inputPlaceholder": "Collez le JSON à convertir...",
     "outputPlaceholder": "La sortie XML apparaîtra ici...",
+    "xmlContentConflict": "Seul @attributes peut figurer au même niveau que #content. Placez le texte et les éléments enfants dans le tableau #content.",
     "descTitle": "Convertir les données JSON en éléments XML",
     "descParas": [
       "<strong>Le convertisseur JSON en XML transforme du JSON analysé en balisage XML pour les systèmes, exemples et intégrations qui attendent du XML.</strong> Il est utile pour prototyper des charges utiles de type SOAP, des imports hérités, des données de test XML ou des exemples de documentation.",
@@ -199,6 +205,7 @@
     "categoryName": "Formatierung & Minimierung",
     "inputPlaceholder": "JSON zum Konvertieren einfügen...",
     "outputPlaceholder": "XML-Ausgabe wird hier angezeigt...",
+    "xmlContentConflict": "Neben #content ist nur @attributes zulässig. Fügen Sie Text und untergeordnete Elemente in das Array #content ein.",
     "descTitle": "Konvertieren Sie JSON-Daten in XML-Elemente",
     "descParas": [
       "<strong>Der JSON-zu-XML-Konverter wandelt geparstes JSON in XML-Markup für Systeme, Beispiele und Integrationen um, die XML erwarten.</strong> Dies ist nützlich beim Prototyping von Nutzlasten im SOAP-Stil, Altimporten, XML-Testdaten oder Dokumentationsbeispielen.",
@@ -231,6 +238,7 @@
     "categoryName": "Formato y minificación",
     "inputPlaceholder": "Pegue JSON para convertir...",
     "outputPlaceholder": "La salida XML aparecerá aquí...",
+    "xmlContentConflict": "Solo @attributes puede aparecer junto a #content. Incluye el texto y los elementos secundarios en el arreglo #content.",
     "descTitle": "Convierta datos JSON en elementos XML",
     "descParas": [
       "<strong>El convertidor JSON a XML transforma JSON analizado en marcado XML para sistemas, ejemplos e integraciones que esperan XML.</strong> Es útil al crear prototipos de cargas útiles de estilo SOAP, importaciones heredadas, datos de prueba XML o muestras de documentación.",
@@ -263,6 +271,7 @@
     "categoryName": "Formatação e minificação",
     "inputPlaceholder": "Cole JSON para converter...",
     "outputPlaceholder": "A saída XML aparecerá aqui...",
+    "xmlContentConflict": "Apenas @attributes pode aparecer ao lado de #content. Coloque o texto e os elementos filhos no array #content.",
     "descTitle": "Converter dados JSON em elementos XML",
     "descParas": [
       "<strong>O conversor JSON para XML transforma JSON analisado em marcação XML para sistemas, exemplos e integrações que esperam XML.</strong> É útil ao criar protótipos de cargas úteis no estilo SOAP, importações legadas, dados de teste XML ou amostras de documentação.",

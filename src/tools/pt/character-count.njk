@@ -106,17 +106,11 @@ permalink: "/pt/character-count.html"
       var statBytes        = document.getElementById('stat-bytes');
       var statTwitter      = document.getElementById('stat-twitter');
 
-      function countWords(text) {
-        var trimmed = text.trim();
-        if (!trimmed) return 0;
-        return trimmed.split(/\s+/).filter(function (w) { return w.length > 0; }).length;
-      }
-
       function updateStats() {
         var text = inputEditor.value;
         var totalChars = text.length;
         var charsNoSpaces = text.replace(/\s/g, '').length;
-        var words = countWords(text);
+        var words = ToolCommon.countWords(text);
         var lines = ToolCommon.countLines(text);
         var bytes = new Blob([text]).size;
         var twitterRemaining = 280 - totalChars;

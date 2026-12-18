@@ -40,15 +40,22 @@ var ToolCommon = (function () {
     return btoa(chunks.join(''));
   }
 
+  function resizePercent(input) {
+    if (!input.value) return null;
+    var percent = Math.max(1, Math.min(400, Math.round(input.valueAsNumber)));
+    input.value = percent;
+    return percent;
+  }
+
   function regexMatches(text, regex) {
     var matches = [];
     var found = regex.global ? text.matchAll(regex) : [regex.exec(text)];
     for (var match of found) {
       if (!match) break;
+      if (matches.length === 10000) return { matches: matches, count: ">" + matches.length };
       matches.push({ index: match.index, length: match[0].length, value: match[0] });
-      if (matches.length >= 10000) break;
     }
-    return matches;
+    return { matches: matches, count: matches.length };
   }
 
   function reverseText(text) {
@@ -440,6 +447,7 @@ var ToolCommon = (function () {
     hashBytes: hashBytes,
     loadImage: loadImage,
     bytesToBase64: bytesToBase64,
+    resizePercent: resizePercent,
     regexMatches: regexMatches,
     reverseText: reverseText,
     titleCase: titleCase,

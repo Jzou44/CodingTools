@@ -74,6 +74,12 @@
 
   function scheduleRender() {
     invalidateRender();
+    if (!widthInput.value || !heightInput.value || !percentInput.value ||
+        !widthInput.validity.valid || !heightInput.validity.valid) {
+      resetUrls();
+      setStatus("invalid", window.CodingToolsRuntimeI18n.invalidInput);
+      return;
+    }
     timer = setTimeout(renderResult, 80);
   }
 
@@ -130,8 +136,8 @@
     if (!state.image) return;
     invalidateRender();
     var version = renderVersion;
-    var width = Math.max(1, Math.round(Number(widthInput.value) || state.image.width));
-    var height = Math.max(1, Math.round(Number(heightInput.value) || state.image.height));
+    var width = widthInput.valueAsNumber;
+    var height = heightInput.valueAsNumber;
     var canvas = document.createElement("canvas");
     var ctx = canvas.getContext("2d");
     canvas.width = width;
@@ -162,6 +168,7 @@
   }
 
   function loadFile(file) {
+    clearImage();
     if (["image/png", "image/jpeg", "image/webp"].indexOf(file.type) === -1) {
       setStatus("invalid", L.invalidFile);
       return;
@@ -170,11 +177,7 @@
       setStatus("invalid", L.tooLarge);
       return;
     }
-    var version = ++fileVersion;
-    invalidateRender();
-    resetUrls();
-    state.image = null;
-    enableControls(false);
+    var version = fileVersion;
     setStatus("idle", L.processing);
     var reader = new FileReader();
     reader.onload = function (event) {
@@ -213,7 +216,7 @@
     reader.readAsDataURL(file);
   }
 
-  function reset() {
+  function clearImage() {
     fileVersion++;
     invalidateRender();
     resetUrls();
@@ -222,13 +225,17 @@
     widthInput.value = "";
     heightInput.value = "";
     percentInput.value = 100;
-    qualityInput.value = 90;
-    qualityValue.textContent = "90%";
     originalSize.textContent = "-";
     formatMeta.textContent = "-";
     fileSizeMeta.textContent = "";
     btnDownload.disabled = true;
     enableControls(false);
+  }
+
+  function reset() {
+    clearImage();
+    qualityInput.value = 90;
+    qualityValue.textContent = "90%";
     setStatus("idle", "");
     dropzone.focus();
   }
@@ -256,7 +263,8 @@
   });
   widthInput.addEventListener("input", function () {
     if (!state.image || updating) return;
-    var width = Math.max(1, Math.round(Number(widthInput.value) || 1));
+    if (!widthInput.value || !widthInput.validity.valid) return scheduleRender();
+    var width = widthInput.valueAsNumber;
     if (aspectInput.checked) {
       updating = true;
       heightInput.value = Math.max(1, Math.round(width / (state.image.width / state.image.height)));
@@ -267,7 +275,8 @@
   });
   heightInput.addEventListener("input", function () {
     if (!state.image || updating) return;
-    var height = Math.max(1, Math.round(Number(heightInput.value) || 1));
+    if (!heightInput.value || !heightInput.validity.valid) return scheduleRender();
+    var height = heightInput.valueAsNumber;
     if (aspectInput.checked) {
       updating = true;
       widthInput.value = Math.max(1, Math.round(height * (state.image.width / state.image.height)));
@@ -278,7 +287,8 @@
   });
   percentInput.addEventListener("input", function () {
     if (!state.image || updating) return;
-    var percent = Math.max(1, Math.min(400, Number(percentInput.value) || 1));
+    var percent = ToolCommon.resizePercent(percentInput);
+    if (!percent) return scheduleRender();
     updating = true;
     widthInput.value = Math.max(1, Math.round(state.image.width * percent / 100));
     heightInput.value = Math.max(1, Math.round(state.image.height * percent / 100));

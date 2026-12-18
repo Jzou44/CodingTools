@@ -103,6 +103,33 @@ async function checkLanguage(browser, lang) {
           assert.equal(await page.locator(".CodeMirror").evaluate(el => el.CodeMirror.getValue()), global ? "XXX" : "Xaa");
         }
       }
+      const editor = page.locator(".CodeMirror");
+      for (const length of [10000, 10001]) {
+        await editor.evaluate((el, n) => el.CodeMirror.setValue("a".repeat(n)), length);
+        assert.equal(await page.locator("#match-output mark").count(), 10000);
+        for (const id of ["#match-count", "#status-text"]) {
+          assert.ok((await page.textContent(id)).startsWith(length === 10000 ? "10000" : ">10000"));
+        }
+      }
+      if (slug === "regex-replace") {
+        await page.click("#btn-replace");
+        assert.equal(await editor.evaluate(el => el.CodeMirror.getValue()), "X".repeat(10001));
+        const labels = require("../src/_data/toolData/regex-replace.json")[lang];
+        await page.fill("#replace-input", "$&");
+        await page.click("#btn-replace");
+        assert.equal(await page.textContent("#status-text"), labels.noMatchesToReplace);
+        await editor.evaluate(el => el.CodeMirror.setValue("a"));
+        await page.click("#btn-replace");
+        assert.equal(await page.textContent("#status-text"), labels.matchedUnchanged);
+        assert.equal(await editor.evaluate(el => el.CodeMirror.getValue()), "a");
+        await page.click("#batch-tab-batch");
+        await page.fill("#batch-regex-pattern", "a");
+        await page.fill("#batch-regex-replacement", "$&");
+        await page.fill("#batch-text-input", "aaa");
+        await page.click("#batch-run");
+        await page.locator(".batch-status-ok").waitFor();
+        assert.equal(await page.textContent(".batch-output"), "aaa");
+      }
     }
     await open("reverse-text");
     await page.fill("#input-editor", "A😀e\u0301B");
@@ -113,7 +140,14 @@ async function checkLanguage(browser, lang) {
     await page.click("#btn-title");
     assert.equal(await page.inputValue("#input-editor"), "École Ouverte");
 
+    async function checkWords() {
+      for (const [input, expected] of [["!!!", "0"], ["你好，世界！", "2"], ["a,b", "2"]]) {
+        await page.fill("#input-editor", input);
+        assert.equal(await page.textContent("#stat-words"), expected);
+      }
+    }
     await open("word-counter");
+    await checkWords();
     await page.fill("#input-editor", "你好。世界！");
     assert.equal(await page.textContent("#stat-sentences"), "2");
     assert.equal(await page.textContent("#stat-words"), "2");
@@ -123,11 +157,12 @@ async function checkLanguage(browser, lang) {
     assert.equal(await page.textContent("#stat-paragraphs"), "2");
     assert.match(wordExample, /Paragraphs: 2/);
     await open("character-count");
+    await checkWords();
     const charExample = await page.textContent("#example-code");
     await page.fill("#input-editor", charExample.split("---")[2].trim());
-    assert.equal(await page.textContent("#stat-words"), "3");
+    assert.equal(await page.textContent("#stat-words"), "2");
     assert.equal(await page.textContent("#stat-lines"), "1");
-    assert.match(charExample, /Words: 3\nLines: 1/);
+    assert.match(charExample, /Words: 2\nLines: 1/);
     await open("text-editor");
     await page.locator(".CodeMirror").click();
     await page.keyboard.type("A");

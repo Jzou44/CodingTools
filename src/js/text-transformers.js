@@ -3,9 +3,9 @@
   if (typeof module === "object" && module.exports) {
     module.exports = factory();
   } else {
-    root.CodingToolsTextTransforms = factory();
+    root.CodingToolsTextTransforms = factory(root.CodingToolsRuntimeI18n);
   }
-})(typeof window !== "undefined" ? window : globalThis, function () {
+})(typeof window !== "undefined" ? window : globalThis, function (messages) {
   "use strict";
 
   var REGEX_PREFIX_KEYWORDS = {
@@ -279,6 +279,14 @@
         continue;
       }
 
+      // Prefix updates still expect an operand. Postfix updates end one.
+      if ((character === "+" || character === "-") && next === character) {
+        previousToken = character + next;
+        output += previousToken;
+        index++;
+        continue;
+      }
+
       output += character;
       if (character === "(") parentheses.push(controlHeader);
       regexAllowed = character === ")" ? parentheses.pop() : /[({[=,:;!?&|+\-*%~^<>]/.test(character);
@@ -521,6 +529,10 @@
     return { name: match[1], closing: closing, selfClosing: selfClosing };
   }
 
+  function isXmlIndent(text) {
+    return /^[\x20\t\r\n]+$/.test(text) && /[\r\n]/.test(text);
+  }
+
   function minifyMarkup(value, xmlMode, layout) {
     var source = requireString(value, xmlMode ? "XML input" : "HTML input");
     var output = "";
@@ -537,7 +549,7 @@
       var changeIndent = layout && !frame.preserve && children.some(function (child) { return child.markup; })
         && children.every(function (child) {
           // Inline spaces and mixed text may separate words and must survive.
-          return child.markup || (/^[\x20\t\r\n]+$/.test(child.value) && /[\r\n]/.test(child.value));
+          return child.markup || isXmlIndent(child.value);
         });
       var indent = changeIndent && layout === "format" ? "\n" + "  ".repeat(stack.length) : "";
       var parts = children.map(function (child) {
@@ -901,19 +913,31 @@
   function elementToJson(element, preserve) {
     var attributes = attributesToObject(element.attributes);
     if (attributes["xml:space"]) preserve = attributes["xml:space"] === "preserve";
-    var significant = element.children.filter(function (child) {
-      return preserve || child.type === "element" || child.type === "cdata" || child.value.trim() !== "";
+    var seen = new Set();
+    var previous;
+    var interleaved = false;
+    var hasText = false;
+    element.children.forEach(function (child) {
+      if (child.type !== "element") {
+        if (preserve || child.type === "cdata" || !isXmlIndent(child.value)) hasText = true;
+        return;
+      }
+      if (child.name !== previous && seen.has(child.name)) interleaved = true;
+      seen.add(child.name);
+      previous = child.name;
     });
-    var hasElements = significant.some(function (child) { return child.type === "element"; });
-    var hasText = significant.some(function (child) { return child.type !== "element"; });
-
-    if (!element.attributes.length && !hasElements) {
-      return significant.map(function (child) { return child.value; }).join("");
-    }
 
     var result = {};
     if (element.attributes.length) result["@attributes"] = attributes;
-    if (hasElements && hasText) {
+    if (!seen.size) {
+      var text = element.children.map(function (child) { return child.value; }).join("");
+      if (!element.attributes.length) return text;
+      if (element.children.length) result["#text"] = text;
+      return result;
+    }
+
+    var significant = hasText ? element.children : element.children.filter(function (child) { return child.type === "element"; });
+    if (interleaved || hasText) {
       result["#content"] = significant.map(function (child) {
         if (child.type !== "element") return child.value;
         var entry = {};
@@ -923,8 +947,7 @@
       return result;
     }
 
-    if (hasText) result["#text"] = significant.map(function (child) { return child.value; }).join("");
-    significant.filter(function (child) { return child.type === "element"; }).forEach(function (child) {
+    significant.forEach(function (child) {
       var childValue = elementToJson(child, preserve);
       if (Object.prototype.hasOwnProperty.call(result, child.name)) {
         if (!Array.isArray(result[child.name])) result[child.name] = [result[child.name]];
@@ -1010,6 +1033,9 @@
     } else if (isPlainObject(value)) {
       attributes = serializeAttributes(value["@attributes"]);
       if (Object.prototype.hasOwnProperty.call(value, "#content")) {
+        if (Object.keys(value).some(function (key) { return key !== "#content" && key !== "@attributes"; })) {
+          throw new TypeError((messages && messages.xmlContentConflict) || "Only @attributes may appear alongside #content. Put text and child elements inside #content.");
+        }
         body = serializeContent(value["#content"], depth, settings);
       } else {
         if (Object.prototype.hasOwnProperty.call(value, "#text")) {
@@ -1204,10 +1230,16 @@
   }
 
   function decodeUrl(input, plusAsSpace) {
-    if (!/^(?:[a-z][\w+.-]*:\/\/|\/)/i.test(input)) return decodeUrlPart(input, plusAsSpace);
-    var delimiter = input.search(/[?#]/);
-    if (delimiter < 0) return decodeUrlPart(input, false);
-    return decodeUrlPart(input.slice(0, delimiter), false) + decodeUrlPart(input.slice(delimiter), plusAsSpace);
+    if (!plusAsSpace) return decodeURIComponent(input);
+    var hash = input.indexOf("#");
+    var main = hash < 0 ? input : input.slice(0, hash);
+    var query = main.indexOf("?");
+    // Keep supporting bare form values and key=value pairs.
+    if (query < 0 && (/^(?:[a-z][\w+.-]*:|\/)/i.test(main) || (!/[=&]/.test(main) && main.includes("/")))) {
+      return decodeURIComponent(input);
+    }
+    return decodeURIComponent(main.slice(0, query + 1)) + decodeUrlPart(main.slice(query + 1), true)
+      + (hash < 0 ? "" : decodeURIComponent(input.slice(hash)));
   }
 
   return {

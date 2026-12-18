@@ -584,11 +584,13 @@
     var keepAspect = document.getElementById("batch-keep-aspect");
     var requestedWidth = Math.round(Number(widthInput && widthInput.value) || 0);
     var requestedHeight = Math.round(Number(heightInput && heightInput.value) || 0);
-    var percent = Math.max(1, Math.min(400, Number(percentInput && percentInput.value) || 100));
+    if (!widthInput.validity.valid || !heightInput.validity.valid) throw new Error(tr("invalidInput", "Invalid input"));
     var width = requestedWidth;
     var height = requestedHeight;
 
     if (!width && !height) {
+      var percent = ToolCommon.resizePercent(percentInput);
+      if (!percent) throw new Error(tr("invalidInput", "Invalid input"));
       width = Math.max(1, Math.round(image.width * percent / 100));
       height = Math.max(1, Math.round(image.height * percent / 100));
     } else if (keepAspect && keepAspect.checked && width) {
